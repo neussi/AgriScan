@@ -1,0 +1,235 @@
+{
+  "avertissement_general": "Les conseils proposes par AgriScan sont donnes a titre indicatif. Ils ne remplacent pas l'avis d'un agronome, notamment avant l'utilisation d'un produit chimique.",
+  "classes": {
+    "Cassava Healthy": {
+      "culture": "Manioc",
+      "nom_fr": "Manioc sain",
+      "est_saine": true,
+      "origine": "Aucune maladie detectee",
+      "symptomes": "Feuilles vertes uniformes, sans taches necrotiques ni deformation du limbe.",
+      "prevention": [
+        "Utiliser des boutures saines issues de plants vigoureux.",
+        "Maintenir un desherbage regulier pour eviter les plantes hotes d'insectes.",
+        "Surveiller la parcelle chaque semaine, surtout en debut de saison des pluies."
+      ],
+      "traitements_biologiques": [
+        "Aucun traitement necessaire : maintenir une bonne fertilisation organique."
+      ],
+      "traitements_chimiques": [
+        "Aucun traitement chimique recommande sur une plante saine."
+      ],
+      "bonnes_pratiques": [
+        "Respecter un espacement adapte entre les boutures pour favoriser l'aeration.",
+        "Nettoyer les outils agricoles avant de passer d'une parcelle a une autre."
+      ]
+    },
+    "Cassava Mosaic": {
+      "culture": "Manioc",
+      "nom_fr": "Mosaique du manioc",
+      "est_saine": false,
+      "origine": "Virus (transmis par la mouche blanche et par les boutures infectees)",
+      "symptomes": "Taches jaunes ou vert clair en mosaique sur les feuilles, deformation et reduction de la taille du limbe.",
+      "prevention": [
+        "Planter des varietes tolerantes ou resistantes a la mosaique.",
+        "Prelever les boutures uniquement sur des pieds completement sains.",
+        "Eviter de planter juste a cote d'une ancienne parcelle infectee."
+      ],
+      "traitements_biologiques": [
+        "Arracher et detruire rapidement les jeunes plants fortement infectes (epuration sanitaire).",
+        "Utiliser des extraits de neem ou du savon noir dilue pour reduire les populations de mouches blanches."
+      ],
+      "traitements_chimiques": [
+        "Aucun produit chimique ne guerit un virus deja present dans la plante.",
+        "En cas de forte pullulation de mouches blanches, consulter un agronome pour un insecticide homologue cible."
+      ],
+      "bonnes_pratiques": [
+        "Ne jamais replanter les tiges issues de pieds atteints par la mosaique.",
+        "Planter en debut de saison favorable pour permettre une croissance rapide."
+      ]
+    },
+    "Cassava Brown Leaf Spot": {
+      "culture": "Manioc",
+      "nom_fr": "Taches brunes foliaires du manioc",
+      "est_saine": false,
+      "origine": "Champignon (Cercosporidium henningsii, favorise par l'humidite)",
+      "symptomes": "Taches brunes anguleuses sur les feuilles inferieures, parfois entourees d'un halo jaune, pouvant provoquer la chute des feuilles.",
+      "prevention": [
+        "Eviter les plantations trop denses pour reduire l'humidite stagnante dans le feuillage.",
+        "Pratiquer la rotation des cultures sur la parcelle.",
+        "Ramasser et detruire les feuilles tres atteintes tombees au sol."
+      ],
+      "traitements_biologiques": [
+        "Retirer manuellement les feuilles basses fortement tachees en debut d'attaque.",
+        "Appliquer une preparation naturelle a base de cuivre (bouillie bordelaise) a dose moderee en prevention."
+      ],
+      "traitements_chimiques": [
+        "En cas d'attaque severe sur jeunes plants, un fongicide homologue peut etre envisage apres avis d'un agronome."
+      ],
+      "bonnes_pratiques": [
+        "Ameliorer le drainage de la parcelle pour eviter l'exces d'eau.",
+        "Renforcer la vigueur du plant par un apport equilibre en compost."
+      ]
+    },
+    "Corn Yellowing": {
+      "culture": "Mais",
+      "nom_fr": "Jaunissement foliaire du mais",
+      "est_saine": false,
+      "origine": "Climat / carence nutritionnelle (azote ou stress hydrique) ou infection associee",
+      "symptomes": "Decoloration jaune progressive des feuilles, souvent depuis la pointe ou le long de la nervure centrale.",
+      "prevention": [
+        "Assurer une fertilisation equilibree du sol (matiere organique, azote).",
+        "Eviter l'engorgement en eau par un bon drainage de la parcelle.",
+        "Desherber tot pour limiter la concurrence nutritive."
+      ],
+      "traitements_biologiques": [
+        "Apporter du compost mur, du fumier decompose ou du purin vegetal riche en azote.",
+        "Associer le mais avec une legumineuse (haricot, arachide) pour enrichir naturellement le sol."
+      ],
+      "traitements_chimiques": [
+        "Un apport fractionne d'engrais azote (uree ou NPK) peut corriger une carence apres verification par un technicien agricole."
+      ],
+      "bonnes_pratiques": [
+        "Verifier l'humidite du sol avant d'appliquer tout engrais.",
+        "Observer si le jaunissement s'accompagne de taches ou d'insectes afin d'ecarter une maladie infectieuse."
+      ]
+    },
+    "Corn Streak": {
+      "culture": "Mais",
+      "nom_fr": "Striure du mais (Maize Streak Virus)",
+      "est_saine": false,
+      "origine": "Virus (transmis par les cicadelles)",
+      "symptomes": "Stries fines jaunes ou blanchatres paralleles aux nervures des feuilles, croissance ralentie et epis reduits.",
+      "prevention": [
+        "Semer des varietes de mais resistantes a la striure.",
+        "Effectuer des semis groupes en debut de saison des pluies pour eviter les pics de cicadelles.",
+        "Eliminer les graminees sauvages autour de la parcelle qui abritent les insectes vecteurs."
+      ],
+      "traitements_biologiques": [
+        "Arracher les plants tres atteints des les premieres semaines apres la levee.",
+        "Pulveriser de l'huile de neem en debut de cycle pour repousser les cicadelles."
+      ],
+      "traitements_chimiques": [
+        "Aucun produit ne guerit le virus une fois la plante infectee.",
+        "Le traitement des semences ou la lutte contre les cicadelles ne doit se faire qu'avec un produit homologue conseille par un agronome."
+      ],
+      "bonnes_pratiques": [
+        "Eviter d'echelonner les semis de mais sur une meme parcelle.",
+        "Inspecter les jeunes pousses durant les 30 premiers jours."
+      ]
+    },
+    "Corn leaf blight": {
+      "culture": "Mais",
+      "nom_fr": "Brulure foliaire du mais (Helminthosporiose)",
+      "est_saine": false,
+      "origine": "Champignon (Exserohilum turcicum, favorise par la pluie et l'humidite)",
+      "symptomes": "Grandes lesions allongees gris-vert puis brunes en forme de fuseau sur les feuilles, pouvant dessecher tout le feuillage.",
+      "prevention": [
+        "Utiliser des semences certifiees et des varietes tolerantes.",
+        "Pratiquer la rotation des cultures (alterner avec manioc ou legumineuses).",
+        "Enfouir ou retirer les residus de recolte infectes apres la moisson."
+      ],
+      "traitements_biologiques": [
+        "Retirer les premieres feuilles basses tres atteintes en debut d'infection.",
+        "Utiliser des biofongicides (ex. preparations a base de Trichoderma ou de bicarbonate) en prevention."
+      ],
+      "traitements_chimiques": [
+        "En cas de forte pression avant la floraison, un fongicide foliaire homologue peut etre recommande par un agronome."
+      ],
+      "bonnes_pratiques": [
+        "Respecter la densite de semis pour laisser circuler l'air entre les rangs.",
+        "Eviter l'exces d'azote qui rend le feuillage plus sensible aux champignons."
+      ]
+    },
+    "Corn Brown Spots": {
+      "culture": "Mais",
+      "nom_fr": "Taches brunes du mais",
+      "est_saine": false,
+      "origine": "Champignon (Physoderma maydis ou Bipolaris, favorise par la chaleur humide)",
+      "symptomes": "Petites taches rondes ou ovales brunes a brun-rouge regroupees sur les feuilles et parfois sur les gaines.",
+      "prevention": [
+        "Drainer les zones basses ou l'eau stagne apres la pluie.",
+        "Faire une rotation culturale d'au moins une saison.",
+        "Detruire les debris de tiges et feuilles malades apres la recolte."
+      ],
+      "traitements_biologiques": [
+        "Eliminer les feuilles les plus touchees si l'attaque reste localisee.",
+        "Stimuler la defense naturelle de la plante avec un amendement organique equilibre."
+      ],
+      "traitements_chimiques": [
+        "Un fongicide preventif homologue peut etre envisage uniquement en cas d'attaque generalisee, sur avis d'un agronome."
+      ],
+      "bonnes_pratiques": [
+        "Eviter d'arroser le feuillage par aspersion en fin de journee.",
+        "Choisir des varietes adaptees a la zone climatique."
+      ]
+    },
+    "Tomato healthy": {
+      "culture": "Tomate",
+      "nom_fr": "Tomate saine",
+      "est_saine": true,
+      "origine": "Aucune maladie detectee",
+      "symptomes": "Feuillage vert vif, bien developpe, sans taches brunes, moisissures ni enroulement anormal.",
+      "prevention": [
+        "Arroser uniquement au pied des plants, de preference le matin.",
+        "Tuteurer et tailler legerement les feuilles basses pour aerer le plant.",
+        "Pailler le sol pour limiter les eclaboussures de terre sur les feuilles."
+      ],
+      "traitements_biologiques": [
+        "Aucun traitement curatif requis ; un paillage organique et du compost suffisent."
+      ],
+      "traitements_chimiques": [
+        "Aucun produit chimique necessaire sur une plante saine."
+      ],
+      "bonnes_pratiques": [
+        "Inspecter le dessous des feuilles deux fois par semaine en periode humide.",
+        "Pratiquer une rotation de 2 a 3 ans avant de replanter des tomates au meme endroit."
+      ]
+    },
+    "Tomato Brown Spots": {
+      "culture": "Tomate",
+      "nom_fr": "Taches brunes de la tomate (Alternariose / Septoriose)",
+      "est_saine": false,
+      "origine": "Champignon (Alternaria solani ou Septoria lycopersici, favorise par la chaleur humide)",
+      "symptomes": "Taches brunes a noires parfois en anneaux concentriques sur les vieilles feuilles, jaunissement autour des taches et chute prematuree.",
+      "prevention": [
+        "Pailler le sol pour eviter les projections d'eau contenant des spores.",
+        "Eviter de mouiller le feuillage lors de l'arrosage.",
+        "Espacer suffisamment les plants et pratiquer la rotation des cultures."
+      ],
+      "traitements_biologiques": [
+        "Couper et detruire immediatement les feuilles inferieures atteintes.",
+        "Pulveriser une bouillie bordelaise (cuivre) ou une decoction de prele/ail en prevention."
+      ],
+      "traitements_chimiques": [
+        "En cas d'extension rapide, un fongicide homologue contre l'alternariose peut etre applique selon les recommandations d'un agronome et en respectant le delai avant recolte."
+      ],
+      "bonnes_pratiques": [
+        "Desinfecter le secateur apres avoir taille des feuilles malades.",
+        "Ne pas composter les feuilles infectees."
+      ]
+    },
+    "Tomato blight leaf": {
+      "culture": "Tomate",
+      "nom_fr": "Mildiou de la tomate",
+      "est_saine": false,
+      "origine": "Champignon / Oomycete (Phytophthora infestans, tres actif par temps frais et tres humide)",
+      "symptomes": "Grandes taches vert-gris huileuses qui brunissent rapidement sur les feuilles, souvent avec un duvet blanchatre au revers par temps humide.",
+      "prevention": [
+        "Planter dans un endroit bien ventile et ensoleille.",
+        "Ne jamais arroser les feuilles ; privilegier l'arrosage au pied le matin.",
+        "Surveiller de tres pres apres plusieurs jours de pluie ou de forte humidite."
+      ],
+      "traitements_biologiques": [
+        "Supprimer et bruler sans delai toutes les feuilles et tiges touchees.",
+        "Appliquer preventivement une preparation a base de cuivre (bouillie bordelaise) avant les episodes pluvieux."
+      ],
+      "traitements_chimiques": [
+        "Le mildiou progresse tres vite : consulter rapidement un agronome pour un fongicide anti-mildiou homologue et respecter strictement les doses et delais avant recolte."
+      ],
+      "bonnes_pratiques": [
+        "Eviter de travailler dans la parcelle lorsque le feuillage est mouille pour ne pas propager les spores.",
+        "Eloigner les tomates des parcelles de pommes de terre (meme famille sensible)."
+      ]
+    }
+  }
+}

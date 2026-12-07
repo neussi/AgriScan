@@ -1,0 +1,123 @@
+{
+  "best_model": "Foret aleatoire (Random Forest)",
+  "comparison": {
+    "Baseline (Majoritaire)": {
+      "cv_f1_mean": 0.1691,
+      "cv_f1_std": 0.0004,
+      "val_accuracy": 0.3389,
+      "val_f1_macro": 0.1687
+    },
+    "Arbre de decision (max_depth=7)": {
+      "cv_f1_mean": 0.7748,
+      "cv_f1_std": 0.0093,
+      "val_accuracy": 0.7417,
+      "val_f1_macro": 0.7368
+    },
+    "Foret aleatoire (Random Forest)": {
+      "cv_f1_mean": 0.8193,
+      "cv_f1_std": 0.0138,
+      "val_accuracy": 0.8083,
+      "val_f1_macro": 0.8064
+    }
+  },
+  "test_accuracy": 0.8278,
+  "test_precision_macro": 0.8317,
+  "test_recall_macro": 0.8274,
+  "test_f1_macro": 0.8278,
+  "top_features": [
+    {
+      "feature": "num__humidite",
+      "importance": 0.24402747637701394
+    },
+    {
+      "feature": "num__pluviometrie",
+      "importance": 0.16871039309221295
+    },
+    {
+      "feature": "cat__maladies_deja_observees_Non",
+      "importance": 0.08046046470182198
+    },
+    {
+      "feature": "cat__saison_Saison des pluies",
+      "importance": 0.07994377649971379
+    },
+    {
+      "feature": "num__temperature",
+      "importance": 0.07964933251947465
+    },
+    {
+      "feature": "cat__maladies_deja_observees_Oui",
+      "importance": 0.07231148389885039
+    },
+    {
+      "feature": "cat__saison_Saison seche",
+      "importance": 0.0702833233355664
+    },
+    {
+      "feature": "num__mois_plantation",
+      "importance": 0.026459783936876282
+    },
+    {
+      "feature": "cat__traitement_utilise_Aucun",
+      "importance": 0.023112714062235657
+    },
+    {
+      "feature": "cat__traitement_utilise_Fongicide",
+      "importance": 0.020770082951005735
+    }
+  ],
+  "per_class_report": {
+    "Risque Faible": {
+      "precision": 0.944954128440367,
+      "recall": 0.8373983739837398,
+      "f1-score": 0.8879310344827587,
+      "support": 123.0
+    },
+    "Risque Moyen": {
+      "precision": 0.7333333333333333,
+      "recall": 0.7457627118644068,
+      "f1-score": 0.7394957983193278,
+      "support": 118.0
+    },
+    "Risque Eleve": {
+      "precision": 0.816793893129771,
+      "recall": 0.8991596638655462,
+      "f1-score": 0.856,
+      "support": 119.0
+    },
+    "accuracy": 0.8277777777777777,
+    "macro avg": {
+      "precision": 0.8316937849678238,
+      "recall": 0.8274402499045643,
+      "f1-score": 0.8278089442673622,
+      "support": 360.0
+    },
+    "weighted avg": {
+      "precision": 0.8332254567053923,
+      "recall": 0.8277777777777777,
+      "f1-score": 0.8287222817862777,
+      "support": 360.0
+    }
+  },
+  "sample_prediction_demo": {
+    "inputs": {
+      "type_culture": "Tomate",
+      "stade_croissance": "Floraison",
+      "localisation": "Hauts plateaux",
+      "saison": "Intersaison",
+      "traitement_utilise": "Insecticide chimique",
+      "maladies_deja_observees": "Oui",
+      "temperature": 22.0,
+      "humidite": 84.6,
+      "pluviometrie": 54.0,
+      "mois_plantation": 5
+    },
+    "predicted_risk": "Risque Eleve",
+    "explanations_fr": [
+      "Humidite elevee (84.6 %), tres favorable aux maladies fongiques.",
+      "Presence de maladies deja observees sur la parcelle (risque de recidive).",
+      "La tomate est particulierement sensible au mildiou par temps humide."
+    ]
+  },
+  "decision_tree_rules_preview": "|--- num__humidite <= 68.05\n|   |--- cat__maladies_deja_observees_Non <= 0.50\n|   |   |--- num__pluviometrie <= 70.65\n|   |   |   |--- num__pluviometrie <= 35.25\n|   |   |   |   |--- cat__traitement_utilise_Aucun <= 0.50\n|   |   |   |   |   |--- truncated branch of depth 3\n|   |   |   |   |--- cat__traitement_utilise_Aucun >  0.50\n|   |   |   |   |   |--- truncated branch of depth 3\n|   |   |   |--- num__pluviometrie >  35.25\n|   |   |   |   |--- cat__traitement_utilise_Fongicide <= 0.50\n|   |   |   |   |   |--- truncated branch of depth 3\n|   |   |   |   |--- cat__traitement_utilise_Fongicide >  0.50\n|   |   |   |   |   |--- truncated branch of depth 2\n|   |   |--- num__pluviometrie >  70.65\n|   |   |   |--- cat__traitement_utilise_Aucun <= 0.50\n|   |   |   |   |--- class: Risque Eleve\n|   |   |   |--- cat__traitement_utilise_Aucun >  0.50\n|   |   |   |   |--- class: Risque Eleve\n|   |--- cat__maladies_deja_observees_Non >  0.50\n|   |   |--- num__pluviometrie <= 68.45\n|   |   |   |--- num__pluviometrie <= 37.40\n|   |   |   |   |--- cat__traitement_utilise_Aucun <= 0.50\n|   |   |   |   |   |--- class: Risque Faible\n|   |   |   |   |--- cat__traitement_utilise_Aucun >  0.50\n|   |   |   |   |   |--- truncated branch of depth 3\n|   |   |   |--- num__pluviometrie >  37.40\n|   |   |   |   |--- num__temperature <= 28.35\n|   |   |   |   |   |--- truncated branch of depth 3\n|   |   |   |   |--- num__temperature >  28.35\n|   |   |   |   |   |--- truncated branch of depth 3\n|   |   |--- num__pluviometrie >  68.45\n|   |   |   |--- cat__type_culture_Tomate <= 0.50\n|   |   |   |   |--- num__pluviometrie <= 85.75\n|   |   |   |   |   |--- class: Risque Faible\n|   |   |   |   |--- num__pluviometrie >  85.75\n|   |   |   |   |   |--- class: Risque Faible\n|   |   |   |--- cat__type_culture_Tomate >  0.50\n|   |   |   |   |--- class: Risque Moyen\n|--- num__humidite >  68.05\n|   |--- num__pluviometrie <= 64.05\n|   |   |--- cat__maladies_deja_observees_Oui <= 0.50\n|   |   |   |--- num__pluviometrie <= 34.25\n|   |   |   |   |--- cat__traitement_utilise_Aucun <= 0.50\n|   |   |   |   |   |--- truncated branch of depth 3\n|   |   |   |   |--- cat__traitement_utilise_Aucun >  0.50\n|   |   |   |   |   |--- truncated branch of depth 3\n|   |   |   |--- num__pluviometrie >  34.25\n|   |   |   |   |--- num__humidite <= 80.65\n|   |   |   |   |   |--- truncated branch of depth 3\n|   |   |   |   |--- num__humidite >  80.65\n|   |   |   |   |   |--- truncated branch of depth 3\n|   |   |--- cat__maladies_deja_observees_Oui >  0.50\n|   |   |   |--- num__humidite <= 80.10\n|   |   |   |   |--- cat__saison_Saison des pluies <= 0.50\n|   |   |   |   |   |--- truncated branch of depth 3\n|   |   |   |   |--- cat__saison_Saison des pluies >  0.50\n|   |   |   |   |   |--- class: Risque Eleve\n|   |   |   |--- num__humidite >  80.10\n|   |   |   |   |--- cat__type_culture_Manioc <= 0.50\n|   |   |   |   |   |--- truncated branch of depth 2\n|   |   |   |   |--- cat__type_culture_Manioc >  0.50\n|   |   |   |   |   |--- class: Risque Eleve\n|   |--- num__pluviometrie >  64.05\n|   |   |--- cat__maladies_deja_observees_Non <= 0.50\n|   |   |   |--- num__humidite <= 73.40\n|   |   |   |   |--- cat__type_culture_Manioc <= 0.50\n|   |   |   |   |   |--- class: Risque Eleve\n|   |   |   |   |--- cat__type_culture_Manioc >  0.50\n|   |   |   |   |   |--- class: Risque Eleve\n|   |   |   |--- num__humidite >  73.40\n|   |   |   |   |--- num__temperature <= 30.25\n|   |   |   |   |   |--- class: Risque Eleve\n|   |   |   |   |--- num__temperature >  30.25\n|   |   |   |   |   |--- class: Risque Eleve\n|   |   |--- cat__maladies_deja_observees_Non >  0.50\n|   |   |   |--- cat__traitement_utilise_Fongicide <= 0.50\n|   |   |   |   |--- num__humidite <= 80.15\n|   |   |   |   |   |--- truncated branch of depth 3\n|   |   |   |   |--- num__humidite >  80.15\n|   |   |   |   |   |--- truncated branch of depth 3\n|   |   |   |--- cat__traitement_utilise_Fongicide >  0.50\n|   |   |   |   |--- num__humidite <= 80.85\n|   |   |   |   |   |--- truncated branch of depth 2\n|   |   |   |   |--- num__humidite >  80.85\n|   |   |   |   |   |--- truncated branch of depth 3\n"
+}

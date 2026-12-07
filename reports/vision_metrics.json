@@ -1,0 +1,94 @@
+{
+  "model": "MobileNetV3-Small (Transfer Learning)",
+  "train_duration_sec": 3053.8,
+  "model_size_mb": 5.95,
+  "cpu_latency_ms": 9.8,
+  "baseline_majority_acc": 0.188,
+  "test_accuracy": 0.8972,
+  "test_precision_macro": 0.8851,
+  "test_recall_macro": 0.8819,
+  "test_f1_macro": 0.8819,
+  "mean_confidence_test": 0.8195,
+  "top_confusions_fr": [
+    "Le modele confond 5 fois 'Tomato healthy' (reel) avec 'Tomato blight leaf' (predit).",
+    "Le modele confond 4 fois 'Corn Yellowing' (reel) avec 'Corn leaf blight' (predit).",
+    "Le modele confond 4 fois 'Cassava Healthy' (reel) avec 'Cassava Mosaic' (predit).",
+    "Le modele confond 3 fois 'Cassava Healthy' (reel) avec 'Cassava Brown Leaf Spot' (predit).",
+    "Le modele confond 2 fois 'Tomato blight leaf' (reel) avec 'Tomato healthy' (predit)."
+  ],
+  "per_class_report": {
+    "Cassava Brown Leaf Spot": {
+      "precision": 0.7368421052631579,
+      "recall": 0.7,
+      "f1-score": 0.717948717948718,
+      "support": 20.0
+    },
+    "Cassava Healthy": {
+      "precision": 0.8888888888888888,
+      "recall": 0.7741935483870968,
+      "f1-score": 0.8275862068965517,
+      "support": 31.0
+    },
+    "Cassava Mosaic": {
+      "precision": 0.9,
+      "recall": 0.9545454545454546,
+      "f1-score": 0.9264705882352942,
+      "support": 66.0
+    },
+    "Corn Brown Spots": {
+      "precision": 0.9166666666666666,
+      "recall": 0.9565217391304348,
+      "f1-score": 0.9361702127659575,
+      "support": 23.0
+    },
+    "Corn Streak": {
+      "precision": 0.9,
+      "recall": 0.9642857142857143,
+      "f1-score": 0.9310344827586207,
+      "support": 28.0
+    },
+    "Corn Yellowing": {
+      "precision": 0.9696969696969697,
+      "recall": 0.8421052631578947,
+      "f1-score": 0.9014084507042254,
+      "support": 38.0
+    },
+    "Corn leaf blight": {
+      "precision": 0.8695652173913043,
+      "recall": 0.9090909090909091,
+      "f1-score": 0.8888888888888888,
+      "support": 44.0
+    },
+    "Tomato Brown Spots": {
+      "precision": 0.9722222222222222,
+      "recall": 0.9333333333333333,
+      "f1-score": 0.9523809523809523,
+      "support": 75.0
+    },
+    "Tomato blight leaf": {
+      "precision": 0.8048780487804879,
+      "recall": 0.9166666666666666,
+      "f1-score": 0.8571428571428571,
+      "support": 36.0
+    },
+    "Tomato healthy": {
+      "precision": 0.8918918918918919,
+      "recall": 0.868421052631579,
+      "f1-score": 0.88,
+      "support": 38.0
+    },
+    "accuracy": 0.8972431077694235,
+    "macro avg": {
+      "precision": 0.885065201080159,
+      "recall": 0.8819163681229083,
+      "f1-score": 0.8819031357722066,
+      "support": 399.0
+    },
+    "weighted avg": {
+      "precision": 0.899421688527595,
+      "recall": 0.8972431077694235,
+      "f1-score": 0.8968732644880733,
+      "support": 399.0
+    }
+  }
+}

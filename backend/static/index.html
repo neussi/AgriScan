@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgriScan - Test Diagnostic & Risque</title>
+  <style>
+    :root {
+      --green: #1B5E3F;
+      --green-light: #EBF4EF;
+      --green-mid: #2F7D57;
+      --amber: #D99126;
+      --red: #C0392B;
+      --bg: #F5F7F6;
+      --card: #FFFFFF;
+      --text: #1E2421;
+      --muted: #5C6762;
+      --border: #DCE5E0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: linear-gradient(135deg, #164D34 0%, #1B5E3F 65%, #2B7A55 100%);
+      color: #fff;
+      padding: 18px 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .brand h1 { margin: 0; font-size: 1.45rem; letter-spacing: 0.3px; }
+    .brand p { margin: 2px 0 0; font-size: 0.88rem; opacity: 0.9; }
+    .status-pill {
+      background: rgba(255,255,255,0.16);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    main {
+      max-width: 960px;
+      margin: 20px auto 48px;
+      padding: 0 16px;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      flex: 1;
+      min-width: 140px;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green);
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+    .card h2 { margin: 0 0 10px; font-size: 1.15rem; color: var(--green); }
+    .dropzone {
+      border: 2px dashed #9BB8A8;
+      background: var(--green-light);
+      border-radius: 12px;
+      padding: 26px 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--green);
+      background: #E0EFE6;
+    }
+    .dropzone input[type="file"] { display: none; }
+    .preview-wrap {
+      margin-top: 14px;
+      display: none;
+      text-align: center;
+    }
+    .preview-wrap img {
+      max-width: 100%;
+      max-height: 280px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--green);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 20px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 12px;
+    }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-secondary { background: #4A5A53; }
+    .btn-danger { background: var(--red); padding: 6px 12px; font-size: 0.82rem; margin-top: 0; }
+    .result-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: var(--green-light);
+      border-left: 5px solid var(--green);
+      margin-bottom: 14px;
+    }
+    .result-banner.warn {
+      background: #FDF4E3;
+      border-left-color: var(--amber);
+    }
+    .badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.86rem;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--muted);
+    }
+    .field input, .field select {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.94rem;
+      background: #fff;
+    }
+    .bar-row { margin-bottom: 8px; }
+    .bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      margin-bottom: 3px;
+    }
+    .bar-track {
+      height: 8px;
+      background: #E5ECE8;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--green);
+      border-radius: 999px;
+    }
+    .disclaimer {
+      background: #FDF6E7;
+      border: 1px solid #EBD19D;
+      border-left: 4px solid var(--amber);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      color: #6B470B;
+      margin-top: 12px;
+    }
+    .sec-block {
+      background: #FAFDFB;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+    .sec-block h3 { margin: 0 0 6px; font-size: 0.96rem; color: var(--green); }
+    .sec-block ul { margin: 0; padding-left: 18px; font-size: 0.91rem; }
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .history-item:last-child { border-bottom: none; }
+    .muted { color: var(--muted); font-size: 0.86rem; }
+    .error-msg {
+      background: #FDECEA;
+      color: #922B21;
+      border: 1px solid #F5C6CB;
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-top: 12px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>AgriScan</h1>
+        <p>Diagnostic par photo, solutions agronomiques et prédiction du risque (Manioc, Maïs, Tomate)</p>
+      </div>
+      <div id="api-status" class="status-pill">Vérification API...</div>
+    </div>
+  </header>
+
+  <main>
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="diagnose">1. Diagnostic par photo</button>
+      <button class="tab-btn" data-tab="risk">2. Prédiction du risque</button>
+      <button class="tab-btn" data-tab="diseases">3. Fiches maladies</button>
+      <button class="tab-btn" data-tab="history">4. Historique</button>
+    </div>
+
+    <!-- ONGLET 1 : DIAGNOSTIC PHOTO -->
+    <section id="panel-diagnose" class="panel active">
+      <div class="card">
+        <h2>Analyser une feuille par photo</h2>
+        <p class="muted" style="margin-top:0;">
+          Importez ou photographiez une feuille de <strong>manioc</strong>, <strong>maïs</strong> ou <strong>tomate</strong> pour identifier la culture, détecter la maladie et consulter le traitement.
+        </p>
+
+        <div id="dropzone" class="dropzone">
+          <input id="photo-input" type="file" accept="image/*" capture="environment" />
+          <strong>Cliquez ici ou déposez une photo de feuille</strong>
+          <div class="muted" style="margin-top:4px;">Formats acceptés : JPG, PNG, WEBP (max 10 Mo)</div>
+        </div>
+
+        <div id="preview-wrap" class="preview-wrap">
+          <img id="preview-img" alt="Aperçu de la feuille" />
+          <div>
+            <button id="btn-diagnose" class="btn">Lancer le diagnostic</button>
+          </div>
+        </div>
+
+        <div id="diag-error" class="error-msg"></div>
+      </div>
+
+      <div id="diag-result" class="card" style="display:none;"></div>
+    </section>
+
+    <!-- ONGLET 2 : PREDICTION DU RISQUE -->
+    <section id="panel-risk" class="panel">
+      <div class="card">
+        <h2>Évaluer le risque phytosanitaire de la parcelle</h2>
+        <form id="risk-form">
+          <div class="grid-2">
+            <div class="field">
+              <label for="type_culture">Type de culture</label>
+              <select id="type_culture" name="type_culture">
+                <option value="Tomate">Tomate</option>
+                <option value="Manioc">Manioc</option>
+                <option value="Mais">Maïs</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="stade_croissance">Stade de croissance</label>
+              <select id="stade_croissance" name="stade_croissance">
+                <option value="Semis">Semis</option>
+                <option value="Croissance vegetative">Croissance végétative</option>
+                <option value="Floraison" selected>Floraison</option>
+                <option value="Fructification">Fructification</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="localisation">Localisation (zone agro-écologique)</label>
+              <select id="localisation" name="localisation">
+                <option value="Zone forestiere humide">Zone forestière humide</option>
+                <option value="Hauts plateaux">Hauts plateaux</option>
+                <option value="Savane humide">Savane humide</option>
+                <option value="Zone seche">Zone sèche</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="saison">Saison</label>
+              <select id="saison" name="saison">
+                <option value="Saison des pluies">Saison des pluies</option>
+                <option value="Intersaison">Intersaison</option>
+                <option value="Saison seche">Saison sèche</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="temperature">Température moyenne (°C)</label>
+              <input id="temperature" name="temperature" type="number" step="0.5" value="25" min="5" max="50" required />
+            </div>
+            <div class="field">
+              <label for="humidite">Humidité relative (%)</label>
+              <input id="humidite" name="humidite" type="number" step="1" value="82" min="5" max="100" required />
+            </div>
+            <div class="field">
+              <label for="pluviometrie">Pluviométrie récente (mm)</label>
+              <input id="pluviometrie" name="pluviometrie" type="number" step="1" value="75" min="0" max="500" required />
+            </div>
+            <div class="field">
+              <label for="traitement_utilise">Insecticide ou traitement utilisé</label>
+              <select id="traitement_utilise" name="traitement_utilise">
+                <option value="Aucun">Aucun</option>
+                <option value="Biologique">Biologique</option>
+                <option value="Fongicide">Fongicide</option>
+                <option value="Insecticide chimique">Insecticide chimique</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="maladies_deja_observees">Maladies déjà observées</label>
+              <select id="maladies_deja_observees" name="maladies_deja_observees">
+                <option value="Oui">Oui</option>
+                <option value="Non">Non</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="date_plantation">Date de plantation</label>
+              <input id="date_plantation" name="date_plantation" type="date" value="2026-09-15" required />
+            </div>
+          </div>
+          <button type="submit" id="btn-risk" class="btn">Estimer le niveau de risque</button>
+        </form>
+        <div id="risk-error" class="error-msg"></div>
+      </div>
+
+      <div id="risk-result" class="card" style="display:none;"></div>
+    </section>
+
+    <!-- ONGLET 3 : FICHES MALADIES -->
+    <section id="panel-diseases" class="panel">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <h2 style="margin:0;">Catalogue des fiches agronomiques</h2>
+          <select id="filter-culture" style="padding:7px 10px; border-radius:8px; border:1px solid var(--border);">
+            <option value="">Toutes les cultures</option>
+            <option value="Manioc">Manioc</option>
+            <option value="Mais">Maïs</option>
+            <option value="Tomate">Tomate</option>
+          </select>
+        </div>
+        <div id="diseases-list" style="margin-top:14px;"></div>
+      </div>
+    </section>
+
+    <!-- ONGLET 4 : HISTORIQUE -->
+    <section id="panel-history" class="panel">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <h2 style="margin:0;">Historique local des analyses</h2>
+          <button id="btn-clear-history" class="btn btn-danger">Tout effacer</button>
+        </div>
+        <div id="history-list" style="margin-top:12px;"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const API_BASE = window.location.origin + "/api/v1";
+    let selectedFile = null;
+
+    // Navigation par onglets
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        const tab = btn.dataset.tab;
+        document.getElementById("panel-" + tab).classList.add("active");
+        if (tab === "diseases") loadDiseases();
+        if (tab === "history") loadHistory();
+      });
+    });
+
+    // Verification sante API
+    async function checkHealth() {
+      const pill = document.getElementById("api-status");
+      try {
+        const res = await fetch(`${API_BASE}/health`);
+        const data = await res.json();
+        if (data.status === "ok" && data.vision_model_loaded && data.risk_model_loaded) {
+          pill.textContent = "API prête (Vision + Risque)";
+        } else {
+          pill.textContent = "API partiellement prête";
+        }
+      } catch {
+        pill.textContent = "API hors ligne";
+      }
+    }
+    checkHealth();
+
+    // Gestion upload & glisser-deposer photo
+    const dropzone = document.getElementById("dropzone");
+    const photoInput = document.getElementById("photo-input");
+    const previewWrap = document.getElementById("preview-wrap");
+    const previewImg = document.getElementById("preview-img");
+
+    dropzone.addEventListener("click", () => photoInput.click());
+    dropzone.addEventListener("dragover", e => { e.preventDefault(); dropzone.classList.add("dragover"); });
+    dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
+    dropzone.addEventListener("drop", e => {
+      e.preventDefault();
+      dropzone.classList.remove("dragover");
+      if (e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
+    });
+    photoInput.addEventListener("change", () => {
+      if (photoInput.files.length) handleFile(photoInput.files[0]);
+    });
+
+    function handleFile(file) {
+      selectedFile = file;
+      previewImg.src = URL.createObjectURL(file);
+      previewWrap.style.display = "block";
+      document.getElementById("diag-error").style.display = "none";
+      document.getElementById("diag-result").style.display = "none";
+    }
+
+    // Appel POST /api/v1/diagnose
+    document.getElementById("btn-diagnose").addEventListener("click", async () => {
+      if (!selectedFile) return;
+      const btn = document.getElementById("btn-diagnose");
+      const errBox = document.getElementById("diag-error");
+      const resBox = document.getElementById("diag-result");
+      btn.disabled = true;
+      btn.textContent = "Analyse en cours...";
+      errBox.style.display = "none";
+
+      try {
+        const fd = new FormData();
+        fd.append("file", selectedFile);
+        const res = await fetch(`${API_BASE}/diagnose`, { method: "POST", body: fd });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Erreur lors du diagnostic.");
+
+        const f = data.fiche_agronomique;
+        const pct = (data.confiance * 100).toFixed(1);
+        const badgeColor = data.est_saine ? "#1B5E3F" : (data.incertain ? "#D99126" : "#C0392B");
+
+        const topHtml = data.top_predictions.map(p => `
+          <div class="bar-row">
+            <div class="bar-head">
+              <span><strong>${p.nom_fr}</strong> (${p.culture})</span>
+              <span>${(p.probabilite * 100).toFixed(1)} %</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:${(p.probabilite*100).toFixed(1)}%"></div></div>
+          </div>
+        `).join("");
+
+        resBox.innerHTML = `
+          <div class="result-banner ${data.incertain ? 'warn' : ''}">
+            <div>
+              <div class="muted">Culture détectée : <strong>${data.culture}</strong> · Temps : ${data.latence_ms} ms</div>
+              <h2 style="margin:4px 0 2px;">${data.nom_fr}</h2>
+              <div style="font-size:0.9rem;">${data.message_confiance}</div>
+            </div>
+            <span class="badge" style="background:${badgeColor};">Confiance : ${pct} %</span>
+          </div>
+
+          <div class="sec-block">
+            <h3>Top 3 des prédictions du modèle</h3>
+            ${topHtml}
+          </div>
+
+          <div class="grid-2">
+            <div class="sec-block">
+              <h3>Origine et symptômes</h3>
+              <p style="margin:0 0 6px; font-size:0.91rem;"><strong>Origine :</strong> ${f.origine}</p>
+              <p style="margin:0; font-size:0.91rem;"><strong>Symptômes :</strong> ${f.symptomes}</p>
+            </div>
+            <div class="sec-block">
+              <h3>Mesures de prévention</h3>
+              <ul>${f.prevention.map(x => `<li>${x}</li>`).join("")}</ul>
+            </div>
+            <div class="sec-block">
+              <h3>Traitements biologiques</h3>
+              <ul>${f.traitements_biologiques.map(x => `<li>${x}</li>`).join("")}</ul>
+            </div>
+            <div class="sec-block">
+              <h3>Traitements chimiques et bonnes pratiques</h3>
+              <ul>${f.traitements_chimiques.concat(f.bonnes_pratiques).map(x => `<li>${x}</li>`).join("")}</ul>
+            </div>
+          </div>
+
+          <div class="disclaimer"><strong>À noter :</strong> ${data.avertissement}</div>
+        `;
+        resBox.style.display = "block";
+      } catch (err) {
+        errBox.textContent = err.message;
+        errBox.style.display = "block";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Lancer le diagnostic";
+      }
+    });
+
+    // Appel POST /api/v1/risk/predict
+    document.getElementById("risk-form").addEventListener("submit", async e => {
+      e.preventDefault();
+      const btn = document.getElementById("btn-risk");
+      const errBox = document.getElementById("risk-error");
+      const resBox = document.getElementById("risk-result");
+      btn.disabled = true;
+      errBox.style.display = "none";
+
+      const fd = new FormData(e.target);
+      const payload = {
+        type_culture: fd.get("type_culture"),
+        stade_croissance: fd.get("stade_croissance"),
+        localisation: fd.get("localisation"),
+        saison: fd.get("saison"),
+        temperature: parseFloat(fd.get("temperature")),
+        humidite: parseFloat(fd.get("humidite")),
+        pluviometrie: parseFloat(fd.get("pluviometrie")),
+        traitement_utilise: fd.get("traitement_utilise"),
+        maladies_deja_observees: fd.get("maladies_deja_observees"),
+        date_plantation: fd.get("date_plantation"),
+      };
+
+      try {
+        const res = await fetch(`${API_BASE}/risk/predict`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Erreur lors de la prédiction.");
+
+        const probHtml = Object.entries(data.probabilites).map(([k, v]) => `
+          <div class="bar-row">
+            <div class="bar-head"><span>${k}</span><span>${(v * 100).toFixed(1)} %</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:${(v*100).toFixed(1)}%; background:${data.couleur_hex};"></div></div>
+          </div>
+        `).join("");
+
+        resBox.innerHTML = `
+          <div class="result-banner" style="border-left-color:${data.couleur_hex};">
+            <div>
+              <div class="muted">Culture : <strong>${data.type_culture}</strong> · Temps : ${data.latence_ms} ms</div>
+              <h2 style="margin:4px 0 0; color:${data.couleur_hex};">${data.niveau_risque_affichage}</h2>
+            </div>
+            <span class="badge" style="background:${data.couleur_hex};">${data.niveau_risque_affichage.toUpperCase()}</span>
+          </div>
+          <div class="grid-2">
+            <div class="sec-block">
+              <h3>Facteurs explicatifs</h3>
+              <ul>${data.facteurs_explicatifs.map(x => `<li>${x}</li>`).join("")}</ul>
+            </div>
+            <div class="sec-block">
+              <h3>Conseils préventifs</h3>
+              <ul>${data.conseils_preventifs.map(x => `<li>${x}</li>`).join("")}</ul>
+            </div>
+          </div>
+          <div class="sec-block">
+            <h3>Probabilités estimées par le modèle</h3>
+            ${probHtml}
+          </div>
+          <div class="disclaimer"><strong>À noter :</strong> ${data.avertissement}</div>
+        `;
+        resBox.style.display = "block";
+      } catch (err) {
+        errBox.textContent = err.message;
+        errBox.style.display = "block";
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    // Catalogue des fiches maladies
+    async function loadDiseases() {
+      const culture = document.getElementById("filter-culture").value;
+      const url = culture ? `${API_BASE}/diseases?culture=${encodeURIComponent(culture)}` : `${API_BASE}/diseases`;
+      const res = await fetch(url);
+      const items = await res.json();
+      document.getElementById("diseases-list").innerHTML = items.map(f => `
+        <div class="sec-block">
+          <h3>${f.nom_fr} <span class="muted">(${f.culture})</span></h3>
+          <p style="margin:0 0 4px; font-size:0.9rem;"><strong>Origine :</strong> ${f.origine}</p>
+          <p style="margin:0; font-size:0.9rem;"><strong>Symptômes :</strong> ${f.symptomes}</p>
+        </div>
+      `).join("");
+    }
+    document.getElementById("filter-culture").addEventListener("change", loadDiseases);
+
+    // Historique local
+    async function loadHistory() {
+      const res = await fetch(`${API_BASE}/history`);
+      const items = await res.json();
+      const box = document.getElementById("history-list");
+      if (!items.length) {
+        box.innerHTML = `<p class="muted">Aucune analyse enregistrée pour le moment.</p>`;
+        return;
+      }
+      box.innerHTML = items.map(it => `
+        <div class="history-item">
+          <div>
+            <strong>${it.kind === "diagnosis" ? "Diagnostic photo" : "Risque parcelle"} : ${it.summary}</strong>
+            <div class="muted">${it.culture} · ${it.level_or_confidence} · ${new Date(it.created_at).toLocaleString("fr-FR")}</div>
+          </div>
+          <button class="btn btn-danger" onclick="deleteHistoryItem(${it.id})">Supprimer</button>
+        </div>
+      `).join("");
+    }
+
+    async function deleteHistoryItem(id) {
+      await fetch(`${API_BASE}/history/${id}`, { method: "DELETE" });
+      loadHistory();
+    }
+
+    document.getElementById("btn-clear-history").addEventListener("click", async () => {
+      if (!confirm("Effacer tout l'historique local ?")) return;
+      await fetch(`${API_BASE}/history`, { method: "DELETE" });
+      loadHistory();
+    });
+  </script>
+</body>
+</html>

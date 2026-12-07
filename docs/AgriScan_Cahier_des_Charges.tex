@@ -1,0 +1,613 @@
+\documentclass[11pt,a4paper]{article}
+
+% ============================================================================
+% ENCODAGE, LANGUE ET POLICES
+% ============================================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{textcomp}
+\usepackage{microtype}
+
+% ============================================================================
+% MISE EN PAGE ET MARGES
+% ============================================================================
+\usepackage[top=2.4cm, bottom=2.6cm, left=2.4cm, right=2.4cm, headheight=16pt, footskip=28pt]{geometry}
+\usepackage{setspace}
+\setstretch{1.15}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+
+% ============================================================================
+% COULEURS, TABLEAUX, GRAPHIQUES ET ENCADRES (TEMPLATE DE REFERENCE)
+% ============================================================================
+\usepackage[table]{xcolor}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{calc, babel}
+\usepackage{hyperref}
+
+% Palette exacte du modele de reference
+\definecolor{CoverGold}{RGB}{184, 122, 36}
+\definecolor{CoverTeal}{RGB}{30, 84, 99}
+\definecolor{SectionRed}{RGB}{176, 42, 55}
+\definecolor{TableHeadGray}{RGB}{238, 240, 242}
+\definecolor{BoxBgGray}{RGB}{246, 246, 246}
+\definecolor{TextDark}{RGB}{30, 30, 30}
+\definecolor{TextMuted}{RGB}{95, 95, 95}
+
+% Couleurs fixes des niveaux de risque (AgriScan)
+\definecolor{RiskLow}{RGB}{27, 94, 63}
+\definecolor{RiskMed}{RGB}{217, 145, 38}
+\definecolor{RiskHigh}{RGB}{192, 57, 43}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=TextDark,
+    urlcolor=CoverTeal,
+    citecolor=SectionRed,
+    pdftitle={Cahier des charges - Projet AgriScan},
+    pdfauthor={DJUOMBESSY DJUOMBESSY Fortune Antoinette et NGUEYA PAMBI Audrey Viviane}
+}
+
+% ============================================================================
+% INFORMATIONS CONFIGURABLES
+% ============================================================================
+\newcommand{\encadrant}{Dr Hyppolite Tapamo}
+\newcommand{\anneeacademique}{2026-2027}
+
+% ============================================================================
+% STYLE DES TITRES (ROUGE BORDEAUX COMME LE MODELE)
+% ============================================================================
+\titleformat{\section}
+    {\Large\bfseries\color{SectionRed}}
+    {\thesection.}{0.6em}{}
+
+\titleformat{\subsection}
+    {\large\bfseries\color{SectionRed}}
+    {\thesubsection.}{0.5em}{}
+
+\titlespacing*{\section}{0pt}{16pt}{7pt}
+\titlespacing*{\subsection}{0pt}{12pt}{5pt}
+
+% Personnalisation de la table des matieres
+\renewcommand{\contentsname}{\color{SectionRed}Table des mati\`eres}
+
+% ============================================================================
+% EN-TETES ET PIEDS DE PAGE (AVEC LOGO UY1 SUR CHAQUE PAGE)
+% ============================================================================
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small AgriScan - Cahier des charges}
+\fancyhead[R]{\small Diagnostic et pr\'ediction des maladies des plantes}
+\fancyfoot[L]{\raisebox{-0.25\height}{\includegraphics[height=0.65cm]{logo_uy1.png}}\hspace{4pt}{\footnotesize\color{TextMuted}Universit\'e de Yaound\'e I}}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize\color{TextMuted}Master 1 Data Science}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% ============================================================================
+% LISTES ET ENCADRE PROBLEMATIQUE
+% ============================================================================
+\setlist[itemize]{leftmargin=1.6em, itemsep=3pt, topsep=3pt, label=\textbullet}
+\setlist[enumerate]{leftmargin=1.8em, itemsep=3pt, topsep=3pt}
+
+\newtcolorbox{problematique}{
+    colback=BoxBgGray,
+    colframe=SectionRed,
+    boxrule=0.7pt,
+    arc=0pt,
+    left=12pt,
+    right=12pt,
+    top=8pt,
+    bottom=8pt,
+    halign=center,
+    fontupper=\bfseries
+}
+
+% Carre de couleur pour le tableau des niveaux de risque
+\newcommand{\carrecouleur}[1]{\textcolor{#1}{\rule{0.38cm}{0.38cm}}}
+
+% ============================================================================
+% DEBUT DU DOCUMENT
+% ============================================================================
+\begin{document}
+
+% ============================================================================
+% PAGE DE GARDE (MEME TEMPLATE, COULEURS ET DOUBLE CADRE + LOGO UY1)
+% ============================================================================
+\begin{titlepage}
+    \thispagestyle{empty}
+
+    % Double cadre (exterieur en pointilles, interieur continu)
+    \begin{tikzpicture}[remember picture, overlay]
+        \draw[dotted, line width=0.9pt, color=TextDark]
+            ($(current page.north west)+(1.0cm,-1.0cm)$)
+            rectangle
+            ($(current page.south east)+(-1.0cm,1.0cm)$);
+        \draw[solid, line width=0.6pt, color=TextDark]
+            ($(current page.north west)+(1.18cm,-1.18cm)$)
+            rectangle
+            ($(current page.south east)+(-1.18cm,1.18cm)$);
+    \end{tikzpicture}
+
+    \vspace*{0.6cm}
+    \begin{center}
+        {\large\bfseries R\'EPUBLIQUE DU CAMEROUN}\\[4pt]
+        {\itshape Paix - Travail - Patrie}\\[4pt]
+        {$\ast\ \ast\ \ast\ \ast\ \ast$}\\[10pt]
+        {\large\bfseries\color{CoverGold} UNIVERSIT\'E DE YAOUND\'E I}\\[3pt]
+        {\normalsize Facult\'e des Sciences - D\'epartement d'Informatique}\\[14pt]
+
+        % Logo officiel de l'Universite de Yaounde I
+        \includegraphics[height=3.1cm]{logo_uy1.png}\\[16pt]
+
+        {\itshape Master 1 Data Science, Unit\'e d'Enseignement : Projet}\\[16pt]
+
+        {\Huge\bfseries\color{CoverTeal} CAHIER DES CHARGES}\\[16pt]
+
+        % Ruban hexagonal bleu petrole
+        \begin{tikzpicture}
+            \node[
+                fill=CoverTeal,
+                text=white,
+                text width=11.4cm,
+                align=center,
+                inner ysep=12pt,
+                inner xsep=14pt,
+                font=\large\bfseries
+            ] (banner) {
+                AgriScan\\[3pt]
+                Application mobile de diagnostic, de traitement\\
+                et de pr\'ediction des maladies des plantes
+            };
+            \fill[CoverTeal]
+                (banner.north west) -- ($(banner.west)+(-0.65cm,0)$) -- (banner.south west) -- cycle;
+            \fill[CoverTeal]
+                (banner.north east) -- ($(banner.east)+(0.65cm,0)$) -- (banner.south east) -- cycle;
+        \end{tikzpicture}
+    \end{center}
+
+    \vspace{1.3cm}
+
+    \hspace*{1.2cm}{\bfseries\color{CoverTeal} R\'edig\'e et pr\'esent\'e par :}\\[8pt]
+    \hspace*{1.6cm}\textbullet\hspace{0.5em} DJUOMBESSY DJUOMBESSY FORTUNE ANTOINETTE \textbf{(23U2814)}\\[5pt]
+    \hspace*{1.6cm}\textbullet\hspace{0.5em} NGUEYA PAMBI AUDREY VIVIANE \textbf{(23U2996)}
+
+    \vspace{1.6cm}
+
+    \begin{flushright}
+        {\itshape Sous la supervision de \encadrant}\hspace*{1.0cm}
+    \end{flushright}
+
+    \vfill
+
+    \begin{center}
+        {\bfseries Ann\'ee acad\'emique : \anneeacademique}
+    \end{center}
+    \vspace*{0.5cm}
+\end{titlepage}
+
+% ============================================================================
+% TABLE DES MATIERES
+% ============================================================================
+\setcounter{page}{1}
+\tableofcontents
+\newpage
+
+% ============================================================================
+% 1. PRESENTATION GENERALE DU PROJET
+% ============================================================================
+\section{Pr\'esentation g\'en\'erale du projet}
+
+\subsection{Contexte}
+Les maladies des plantes provoquent chaque ann\'ee des pertes importantes de r\'ecoltes, particuli\`erement chez les petits exploitants agricoles qui n'ont pas toujours acc\`es \`a un technicien agricole ou \`a un agronome. Sur le terrain, les cultures vivri\`eres les plus r\'epandues comme le \textbf{manioc}, le \textbf{ma\"is} et la \textbf{tomate} sont r\'eguli\`erement expos\'ees \`a des infections fongiques, bact\'eriennes, virales ou li\'ees aux insectes et au climat.
+
+Lorsqu'un agriculteur remarque des taches ou un fl\'etrissement sur les feuilles de sa parcelle, il doit g\'en\'eralement d\'ecider seul de la conduite \`a tenir :
+\begin{enumerate}
+    \item \textbf{Identifier le probl\`eme :} faute d'outil d'aide au diagnostic, il s'appuie sur son exp\'erience personnelle ou sur l'avis de voisins, avec un risque \'elev\'e d'erreur.
+    \item \textbf{Choisir un traitement :} un diagnostic tardif ou erron\'e entra\^ine souvent l'achat et l'application de produits inadapt\'es, ce qui co\^ute cher, prot\`ege mal la r\'ecolte et peut nuire au sol comme \`a la sant\'e.
+\end{enumerate}
+
+Dans le m\^eme temps, les agriculteurs ne disposent d'aucun moyen simple pour anticiper l'apparition d'une maladie en fonction des conditions m\'et\'eorologiques et de l'\'etat de leur parcelle.
+
+\subsection{Acteurs du projet}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{3.6cm} X}
+    \toprule
+    \rowcolor{TableHeadGray}
+    \textbf{R\^ole} & \textbf{Acteur} & \textbf{Responsabilit\'e} \\
+    \midrule
+    Commanditaire (ma\^itre d'ouvrage) & \'Equipe p\'edagogique (Master 1 Data Science, UY1) & Valide le cahier des charges, suit l'avancement et \'evalue la livraison finale \\
+    R\'ealisateur (ma\^itre d'\oe uvre) & DJUOMBESSY DJUOMBESSY Fortune Antoinette (23U2814) et NGUEYA PAMBI Audrey Viviane (23U2996) & Con\c{c}oivent, d\'eveloppent, testent et livrent l'application AgriScan \\
+    Utilisateur principal & Petit exploitant agricole & Photographie les feuilles au champ, consulte les conseils et \'evalue le risque sur sa parcelle \\
+    Utilisateur secondaire & Technicien ou conseiller agricole & S'appuie sur l'application lors de ses visites pour acc\'el\'erer un premier rep\'erage \\
+    \bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Probl\'ematique}
+Aujourd'hui, face \`a une plante qui pr\'esente des sympt\^omes, le producteur se heurte \`a plusieurs limites concr\`etes :
+\begin{itemize}
+    \item le diagnostic visuel empirique est incertain : plusieurs maladies pr\'esentent des taches proches sur les feuilles ;
+    \item la r\'eaction arrive trop tard : lorsque la maladie est reconnue, une grande partie de la parcelle est d\'ej\`a touch\'ee ;
+    \item les traitements sont mal cibl\'es : un produit chimique utilis\'e contre un virus ou un champignon mal identifi\'e reste inefficace ;
+    \item il n'existe pas d'alerte pr\'eventive simple liant les conditions de culture (humidit\'e, pluie, stade de croissance) au risque de maladie ;
+    \item les observations pass\'ees ne sont pas conserv\'ees pour suivre l'\'evolution de la parcelle d'une saison \`a l'autre.
+\end{itemize}
+
+\begin{problematique}
+Comment permettre \`a un agriculteur d'identifier rapidement la maladie de sa culture, de savoir comment la soigner, et d'anticiper le risque avant qu'elle n'apparaisse ?
+\end{problematique}
+
+\subsection{Objectifs}
+\textbf{Objectif principal.} Concevoir et fournir \textbf{AgriScan}, une application mobile simple d'utilisation qui reconna\^it les maladies des plantes \`a partir d'une photo de feuille, explique leurs causes, propose des moyens de pr\'evention et de gu\'erison, et estime le niveau de risque de maladie \`a partir des conditions de culture de l'utilisateur. Le r\'esultat doit \^etre obtenu en quelques secondes et compr\'ehensible sans formation technique.
+
+\textbf{Objectifs secondaires (perspectives).} Ces objectifs ne sont pas exig\'es dans cette premi\`ere version, mais la conception de l'application ne doit pas les emp\^echer :
+\begin{itemize}
+    \item \textbf{Extension \`a d'autres cultures :} ajouter ult\'erieurement d'autres cultures vivri\`eres et de rente locales (banane plantain, cacao, arachide).
+    \item \textbf{Suivi pluriannuel de la parcelle :} exploiter l'historique local des diagnostics et des niveaux de risque pour mieux planifier les campagnes agricoles suivantes.
+    \item \textbf{Enrichissement par des images locales :} permettre plus tard, avec le consentement explicite des agriculteurs, de constituer un jeu de donn\'ees compl\'ementaire adapt\'e aux vari\'et\'es locales.
+\end{itemize}
+
+\subsection{P\'erim\`etre du projet}
+\textbf{Inclus dans le projet :}
+\begin{itemize}
+    \item la prise de photo d'une feuille depuis la cam\'era du t\'el\'ephone ou l'import depuis la galerie ;
+    \item l'identification de la culture (manioc, ma\"is ou tomate) et de la maladie pr\'esente, ou la confirmation que la plante est saine ;
+    \item la pr\'esentation des causes de la maladie (champignon, bact\'erie, virus, insecte, climat), des mesures de pr\'evention et des moyens de gu\'erison (traitements biologiques, chimiques et bonnes pratiques) ;
+    \item l'estimation du niveau de risque de maladie (Faible, Moyen ou \'Elev\'e) \`a partir des neuf informations de la parcelle renseign\'ees par l'utilisateur, avec l'explication des facteurs d\'eterminants ;
+    \item la sauvegarde locale d'un historique des analyses effectu\'ees ;
+    \item la langue fran\c{c}aise.
+\end{itemize}
+
+\textbf{Exclus du projet :}
+\begin{itemize}
+    \item le diagnostic de cultures autres que le manioc, le ma\"is et la tomate ;
+    \item la d\'etection des maladies uniquement visibles sur les racines, les tubercules ou les tiges sans sympt\^ome foliaire ;
+    \item la prescription de dosages pr\'ecis de produits chimiques ou la vente de produits phytosanitaires ;
+    \item la t\'el\'econsultation en direct avec un agronome ;
+    \item l'analyse par drone ou par imagerie satellitaire ;
+    \item les autres langues que le fran\c{c}ais dans cette premi\`ere version (l'anglais est envisag\'e en option).
+\end{itemize}
+
+\textbf{Cultures couvertes et niveaux de risque restitu\'es :}
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{3.4cm} X}
+    \toprule
+    \rowcolor{TableHeadGray}
+    \textbf{Volet} & \textbf{Couverture attendue} \\
+    \midrule
+    Manioc & Feuilles saines et principales maladies foliaires pr\'esentes dans le jeu de donn\'ees FieldPlant \\
+    Ma\"is & Feuilles saines et principales maladies foliaires pr\'esentes dans le jeu de donn\'ees FieldPlant \\
+    Tomate & Feuilles saines et principales maladies foliaires pr\'esentes dans le jeu de donn\'ees FieldPlant \\
+    Risque Faible & Conditions globalement d\'efavorables au d\'eveloppement rapide d'une maladie \\
+    Risque Moyen & Pr\'esence de facteurs favorables n\'ecessitant une surveillance renforc\'ee de la parcelle \\
+    Risque \'Elev\'e & Cumul de conditions critiques (ex. forte humidit\'e et pluies prolong\'ees) appelant une action pr\'eventive rapide \\
+    \bottomrule
+\end{tabularx}
+\end{center}
+
+% ============================================================================
+% 2. EXPRESSION FONCTIONNELLE DU BESOIN
+% ============================================================================
+\section{Expression fonctionnelle du besoin}
+
+\subsection{Profils des utilisateurs}
+\textbf{L'agriculteur (utilisateur principal).} Petit exploitant travaillant directement sur sa parcelle. Il utilise un smartphone Android courant au quotidien, mais n'est pas informaticien. Il a besoin d'un parcours tr\`es court : prendre une photo ou remplir quelques champs simples, puis lire des conseils clairs en fran\c{c}ais courant.
+
+\textbf{Le technicien ou conseiller agricole (utilisateur secondaire).} Intervient aupr\`es de plusieurs exploitants. Il utilise l'application comme outil d'appui lors de ses tourn\'ees pour confirmer rapidement un premier rep\'erage, montrer les mesures de pr\'evention \`a l'agriculteur et consulter l'historique des parcelles.
+
+\subsection{Sc\'enarios d'utilisation}
+
+\textbf{Sc\'enario 1 : diagnostiquer une feuille au champ et consulter le traitement}
+\begin{enumerate}
+    \item L'agriculteur constate des taches anormales sur un pied de tomate, de ma\"is ou de manioc dans son champ.
+    \item Il ouvre AgriScan sur son t\'el\'ephone et appuie sur \textbf{Diagnostiquer une plante}.
+    \item Il photographie une feuille (ou choisit une photo d\'ej\`a prise dans sa galerie). Un rep\`ere visuel l'aide \`a bien cadrer la feuille.
+    \item L'application analyse la photo en quelques secondes et affiche la culture reconnue, le nom de la maladie identifi\'ee (ou indique que la plante est saine) ainsi que le niveau de confiance du r\'esultat.
+    \item Si la photo est trop floue ou si le niveau de confiance est insuffisant, l'application le signale clairement et invite l'utilisateur \`a reprendre la photo dans de meilleures conditions d'\'eclairage.
+    \item L'utilisateur ouvre la fiche associ\'ee \`a la maladie. Il y lit l'origine du probl\`eme (champignon, bact\'erie, virus, insecte ou climat), les mesures de pr\'evention pour \'eviter la propagation, et les moyens de gu\'erison (traitements biologiques, chimiques et bonnes pratiques).
+    \item Un bandeau d'avertissement rappelle clairement que les conseils sont indicatifs et ne remplacent pas l'avis d'un agronome, notamment avant l'usage d'un produit chimique.
+    \item Le diagnostic est enregistr\'e dans l'historique local du t\'el\'ephone.
+\end{enumerate}
+
+\textbf{Sc\'enario 2 : pr\'edire le risque de maladie avant son apparition}
+\begin{enumerate}
+    \item En d\'ebut de semaine ou apr\`es un changement de temps, l'agriculteur ouvre le module \textbf{Pr\'ediction du risque}.
+    \item Il renseigne les neuf informations de sa parcelle : type de culture, stade de croissance, localisation, saison, temp\'erature et humidit\'e, pluviom\'etrie, insecticide ou traitement utilis\'e, maladies d\'ej\`a observ\'ees et date de plantation.
+    \item Il valide le formulaire. L'application calcule imm\'ediatement le niveau de risque (\textbf{Risque Faible}, \textbf{Risque Moyen} ou \textbf{Risque \'Elev\'e}) avec la couleur associ\'ee.
+    \item Sous le niveau de risque, l'application explique en termes simples les facteurs qui expliquent ce r\'esultat (par exemple : une forte humidit\'e associ\'ee \`a une p\'eriode de pluie et \`a un ant\'ec\'edent de maladie).
+    \item L'agriculteur consulte les gestes pr\'eventifs recommand\'es pour prot\'eger sa culture avant l'apparition des sympt\^omes.
+\end{enumerate}
+
+\textbf{Sc\'enario 3 : consulter et g\'erer l'historique}
+L'utilisateur ouvre l'onglet \textbf{Historique} pour revoir ses diagnostics et \'evaluations de risque pr\'ec\'edents, class\'es par date et par culture. Il peut supprimer \`a tout moment une fiche ou une photo qu'il ne souhaite plus conserver.
+
+\textbf{R\`egles de gestion}
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{1.3cm} X}
+    \toprule
+    \rowcolor{TableHeadGray}
+    \textbf{N\textdegree} & \textbf{R\`egle} \\
+    \midrule
+    RG1 & Seules les cultures de manioc, de ma\"is et de tomate sont reconnues par le module de diagnostic photo. \\
+    RG2 & Si plusieurs feuilles malades apparaissent sur une m\^eme photo, l'application signale les anomalies d\'etect\'ees ou confirme l'\'etat sain. \\
+    RG3 & Chaque diagnostic photo est accompagn\'e d'un indicateur de confiance ; sous le seuil fix\'e, l'application pr\'ecise que le r\'esultat est incertain et propose de reprendre la photo. \\
+    RG4 & Chaque maladie reconnue est associ\'ee \`a une fiche structur\'ee comportant obligatoirement l'origine, la pr\'evention et les moyens de gu\'erison. \\
+    RG5 & La mention indiquant que les conseils sont donn\'es \`a titre indicatif et ne remplacent pas l'avis d'un agronome figure obligatoirement sur chaque fiche de traitement. \\
+    RG6 & Le calcul du risque prend en compte les neuf informations de la parcelle d\'efinies dans le projet (culture, stade, localisation, saison, temp\'erature/humidit\'e, pluviom\'etrie, traitement, historique de maladies, date de plantation). \\
+    RG7 & Le r\'esultat du module de pr\'ediction appartient strictement \`a trois niveaux : Risque Faible, Risque Moyen ou Risque \'Elev\'e. \\
+    RG8 & Toute pr\'ediction de risque s'accompagne d'une explication lisible des facteurs principaux qui ont conduit \`a ce niveau. \\
+    RG9 & L'utilisation de l'application ne requiert pas de cr\'eation de compte nominatif ; l'historique est stock\'e localement sur le t\'el\'ephone. \\
+    RG10 & L'utilisateur peut supprimer d\'efinitivement une analyse, une photo ou l'ensemble de son historique local \`a tout moment. \\
+    \bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Fonctionnalit\'es}
+
+\textbf{Fonctionnalités obligatoires}
+\begin{center}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{1.2cm} X}
+    \toprule
+    \rowcolor{TableHeadGray}
+    \textbf{N\textdegree} & \textbf{Fonctionnalit\'e} \\
+    \midrule
+    \multicolumn{2}{l}{\itshape Module 1 : Diagnostic par photo} \\
+    \midrule
+    F1 & Prendre une photo d'une feuille depuis la cam\'era du t\'el\'ephone ou importer une image depuis la galerie (formats courants .jpg, .jpeg, .png) \\
+    F2 & Afficher un guide simple de cadrage avant la prise de photo pour limiter les clich\'es flous ou trop \'eloign\'es \\
+    F3 & Identifier la culture (manioc, ma\"is ou tomate) et la maladie pr\'esente sur la feuille, ou confirmer que la plante est saine \\
+    F4 & Afficher le score de confiance du diagnostic et avertir l'utilisateur lorsque le r\'esultat est incertain (RG3) \\
+    \midrule
+    \multicolumn{2}{l}{\itshape Module 2 : Causes et solutions} \\
+    \midrule
+    F5 & Afficher l'origine de la maladie diagnostiqu\'ee (champignon, bact\'erie, virus, insecte ou climat) \\
+    F6 & Pr\'esenter les mesures de pr\'evention permettant de limiter la propagation sur la parcelle \\
+    F7 & Pr\'esenter les moyens de gu\'erison : traitements biologiques, traitements chimiques et bonnes pratiques culturales \\
+    F8 & Afficher l'avertissement indiquant que les conseils ne remplacent pas l'avis d'un agronome (RG5) \\
+    F9 & Permettre la consultation directe du catalogue des fiches maladies par culture, m\^eme sans prendre de photo \\
+    \midrule
+    \multicolumn{2}{l}{\itshape Module 3 : Pr\'ediction du risque} \\
+    \midrule
+    F10 & Saisir les neuf informations de la parcelle \`a travers un formulaire guid\'e (listes de choix et champs num\'eriques contr\^ol\'es) \\
+    F11 & Calculer et afficher le niveau de risque (Risque Faible, Risque Moyen ou Risque \'Elev\'e) avec son code couleur \\
+    F12 & Afficher en fran\c{c}ais simple les facteurs de la parcelle qui expliquent le niveau de risque obtenu (RG8) \\
+    \midrule
+    \multicolumn{2}{l}{\itshape Historique et gestion des donn\'ees} \\
+    \midrule
+    F13 & Enregistrer automatiquement chaque diagnostic et chaque \'evaluation de risque dans un historique local \\
+    F14 & Consulter l'historique filtr\'e par culture ou par date \\
+    F15 & Supprimer d\'efinitivement une entr\'ee de l'historique et la photo associ\'ee \\
+    F16 & Effacer l'int\'egralit\'e de l'historique local en une action confirm\'ee \\
+    \bottomrule
+\end{tabularx}
+\end{center}
+
+\textbf{Fonctionnalit\'es optionnelles (par ordre de priorit\'e)}
+\begin{center}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabularx}{\textwidth}{>{\centering\arraybackslash}p{1.6cm} >{\bfseries}p{1.1cm} X}
+    \toprule
+    \rowcolor{TableHeadGray}
+    \textbf{Priorit\'e} & \textbf{N\textdegree} & \textbf{Fonctionnalit\'e} \\
+    \midrule
+    1 & B1 & Pr\'e-remplissage automatique de la temp\'erature, de l'humidit\'e et de la pluviom\'etrie selon la localisation lorsqu'une connexion Internet est disponible \\
+    2 & B2 & Export d'une fiche de diagnostic ou de risque au format PDF pour la partager avec un agronome \\
+    3 & B3 & Fonctionnement 100\% hors ligne du diagnostic photo directement sur le t\'el\'ephone \\
+    4 & B4 & Traduction de l'interface et des fiches en langue anglaise \\
+    \bottomrule
+\end{tabularx}
+\end{center}
+
+% ============================================================================
+% 3. SPECIFICATIONS ET CONTRAINTES TECHNIQUES
+% ============================================================================
+\section{Sp\'ecifications et contraintes techniques}
+
+\subsection{Performances et qualit\'e attendues}
+\textbf{Temps de r\'eponse} (sur un smartphone Android de milieu de gamme d\'ecrit en 3.2) :
+\begin{itemize}
+    \item obtention du diagnostic apr\`es validation d'une photo : moins de 5 secondes ;
+    \item calcul du niveau de risque et affichage de ses facteurs explicatifs : moins de 1 seconde ;
+    \item affichage d'un indicateur de progression clair pendant l'analyse d'une photo.
+\end{itemize}
+
+\textbf{Qualit\'e attendue des mod\`eles :}
+\begin{itemize}
+    \item \textbf{Diagnostic par photo :} au moins \textbf{75\% de bonnes r\'eponses} sur la partie test du jeu de donn\'ees en conditions r\'eelles de champ, avec une \'evaluation par culture et par classe ;
+    \item \textbf{Pr\'ediction du risque :} utilisation de m\'ethodes interpr\'etables (arbres de d\'ecision et for\^ets al\'eatoires) capables de traiter \`a la fois des donn\'ees chiffr\'ees (temp\'erature, humidit\'e, pluviom\'etrie) et des donn\'ees de cat\'egorie (saison, culture, stade), tout en expliquant clairement pourquoi le risque est jug\'e faible, moyen ou \'elev\'e ;
+    \item \textbf{Rapport d'\'evaluation :} pr\'esentation de la pr\'ecision, du rappel et d'une matrice de confusion accompagn\'ee d'une explication en fran\c{c}ais simple (par exemple : quelles maladies sont les plus confondues entre elles).
+\end{itemize}
+
+\subsection{Environnement et contraintes d'utilisation}
+\begin{itemize}
+    \item \textbf{Appareil cible :} smartphone Android (Android 10 ou version ult\'erieure, 3 Go de m\'emoire vive minimum) dot\'e d'un appareil photo standard.
+    \item \textbf{Contexte de terrain :} l'application est utilis\'ee en zone rurale o\`u la connexion Internet peut \^etre faible ou absente. La consultation des fiches de maladies et de l'historique doit rester disponible sans connexion Internet.
+    \item \textbf{Poids et simplicit\'e :} l'application doit rester l\'eg\`ere \`a t\'el\'echarger et \`a installer par un utilisateur non informaticien, en suivant un guide court.
+    \item \textbf{Libert\'e technologique :} le r\'ealisateur reste libre de choisir les outils de d\'eveloppement, les frameworks et les mod\`eles pr\'e-entra\^in\'es open source les mieux adapt\'es, sous r\'eserve de respecter les contraintes de performance, de lisibilit\'e et de confidentialit\'e d\'efinies dans ce cahier des charges.
+\end{itemize}
+
+\subsection{Donn\'ees}
+\textbf{Langue.} L'application traite et affiche les contenus en fran\c{c}ais. Sa structure doit permettre d'ajouter l'anglais ult\'erieurement (B4).
+
+\textbf{Donn\'ees pour le diagnostic par photo.} Le r\'ealisateur s'appuie sur le jeu de donn\'ees public \textbf{FieldPlant} (Moupojou et al., 2023), disponible sur Roboflow Universe (\url{https://universe.roboflow.com/plant-disease-detection/fieldplant}). Ce jeu de donn\'ees rassemble 5\,170 images prises directement en plein champ et 8\,629 feuilles annot\'ees r\'eparties sur 27 classes couvrant le manioc, le ma\"is et la tomate. Les sources sont cit\'ees et la licence est respect\'ee.
+
+\textbf{Donn\'ees pour la pr\'ediction du risque.} Le r\'ealisateur collecte et pr\'epare des donn\'ees m\'et\'eorologiques et agronomiques couvrant les neuf param\`etres de la parcelle (collecte, pr\'eparation, exploration des liens entre conditions et maladies, mod\'elisation et validation). L'origine des donn\'ees et les hypoth\`eses retenues sont document\'ees dans le rapport.
+
+\textbf{Protection des donn\'ees personnelles.} L'application respecte la \textbf{loi n\textdegree\ 2024/017 du 23 d\'ecembre 2024} relative \`a la protection des donn\'ees \`a caract\`ere personnel au Cameroun. M\^eme si AgriScan traite principalement des photos de feuilles et des param\`etres de culture, la localisation d'une parcelle peut constituer une donn\'ee personnelle. Les exigences suivantes s'imposent :
+
+\begin{center}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.3cm} >{\raggedright\arraybackslash}p{1.9cm} X}
+    \toprule
+    \rowcolor{TableHeadGray}
+    \textbf{Exigence} & \textbf{Article} & \textbf{Mise en \oe uvre dans l'application} \\
+    \midrule
+    Minimisation des donn\'ees & Art. 11 & Aucun nom, num\'ero de t\'el\'ephone ni cr\'eation de compte obligatoire ; la localisation reste limit\'ee \`a la zone ou \`a la r\'egion (RG9) \\
+    Information et transparence & Art. 9 et 14 & Affichage clair de l'usage des photos et des donn\'ees de parcelle d\`es la premi\`ere ouverture \\
+    Conservation limit\'ee & Art. 13 & Stockage local sur le t\'el\'ephone de l'utilisateur, sans archivage cach\'e sur un serveur externe \\
+    Droit \`a l'effacement & Art. 23 et 38 & Suppression d\'efinitive d'une analyse, d'une photo ou de tout l'historique par l'utilisateur (F15, F16) \\
+    S\'ecurit\'e et confidentialit\'e & Art. 22 et 24 & Aucune photo priv\'ee d'utilisateur n'est transmise \`a des tiers sans consentement explicite \\
+    \bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Interface et exp\'erience utilisateur}
+\begin{itemize}
+    \item L'interface est sobre, lumineuse et lisible en plein soleil, inspir\'ee des couleurs de l'agriculture (vert for\^et et blanc) avec des textes courts et des boutons suffisamment larges pour une utilisation au champ.
+    \item Chaque niveau de risque poss\`ede une couleur fixe dans toute l'application :
+\end{itemize}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{llc}
+    \toprule
+    \rowcolor{TableHeadGray}
+    \textbf{Niveau de risque} & \textbf{Couleur} & \textbf{Aper\c{c}u} \\
+    \midrule
+    Risque Faible & Vert & \carrecouleur{RiskLow} \\
+    Risque Moyen & Orange & \carrecouleur{RiskMed} \\
+    Risque \'Elev\'e & Rouge & \carrecouleur{RiskHigh} \\
+    \bottomrule
+\end{tabular}
+\end{center}
+
+\begin{itemize}
+    \item Le diagnostic d'une feuille doit pouvoir \^etre r\'ealis\'e sans formation pr\'ealable, en moins de trois actions depuis l'\'ecran d'accueil.
+    \item Les fiches de traitement s\'eparent visuellement trois blocs clairs : \textbf{Causes}, \textbf{Pr\'evention} et \textbf{Moyens de gu\'erison}, suivis du bandeau d'avertissement agronomique.
+    \item L'interface est int\'egralement r\'edig\'ee en fran\c{c}ais accessible.
+\end{itemize}
+
+% ============================================================================
+% 4. LIVRABLES ET CRITERES D'ACCEPTATION
+% ============================================================================
+\section{Livrables et crit\`eres d'acceptation}
+
+\subsection{Livrables}
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{1.1cm} >{\raggedright\arraybackslash}p{3.4cm} X}
+    \toprule
+    \rowcolor{TableHeadGray}
+    \textbf{N\textdegree} & \textbf{Livrable} & \textbf{Description} \\
+    \midrule
+    L1 & Cahier des charges & Pr\'esent document valid\'e, accompagn\'e des CV des deux membres \\
+    L2 & Code source & D\'ep\^ot Git organis\'e avec un fichier README expliquant l'organisation du projet \\
+    L3 & Mod\`eles entra\^in\'es & Mod\`ele de reconnaissance des maladies (FieldPlant) et mod\`ele de pr\'ediction du risque (arbres de d\'ecision / for\^ets al\'eatoires) \\
+    L4 & Application mobile & Prototype installable sur Android int\'egrant les trois modules et l'historique local \\
+    L5 & Guide d'installation et manuel utilisateur & Proc\'edure courte d'installation et guide illustr\'e de prise en main pour l'utilisateur \\
+    L6 & Rapport final et d\'emonstration & Pr\'esentation de la d\'emarche scientifique, jeux de donn\'ees, r\'esultats (pr\'ecision, rappel, matrice de confusion expliqu\'ee), limites connues et d\'emonstration en direct \\
+    \bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Crit\`eres d'acceptation}
+Le jour de la soutenance et de la recette, le projet est valid\'e si les crit\`eres suivants sont remplis :
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{1.1cm} X >{\raggedright\arraybackslash}p{2.9cm}}
+    \toprule
+    \rowcolor{TableHeadGray}
+    \textbf{N\textdegree} & \textbf{Crit\`ere} & \textbf{Fonctionnalit\'es concern\'ees} \\
+    \midrule
+    C1 & L'application s'installe sur un smartphone Android en suivant le guide et d\'emarre sans erreur & L4, L5, 3.2 \\
+    C2 & La prise de photo ou l'import depuis la galerie renvoie un diagnostic (culture, maladie ou plante saine) en moins de 5 secondes & F1, F3, 3.1 \\
+    C3 & Une image floue ou incertaine affiche un avertissement invitant \`a reprendre la photo & F4, RG3 \\
+    C4 & Chaque maladie reconnue ouvre une fiche claire indiquant causes, pr\'evention, gu\'erison et mention de prudence agronomique & F5, F6, F7, F8, RG5 \\
+    C5 & Le formulaire de risque accepte les neuf param\`etres de parcelle, affiche le niveau (Faible, Moyen ou \'Elev\'e) avec la bonne couleur et explique les facteurs d\'eterminants en moins de 1 seconde & F10, F11, F12, RG6, RG7, RG8 \\
+    C6 & Le rapport final pr\'esente des r\'esultats rigoureux sur jeu de test ind\'ependant (au moins 75\% de bonnes r\'eponses sur FieldPlant, pr\'ecision, rappel et matrice de confusion expliqu\'ee) & L3, L6, 3.1 \\
+    C7 & L'historique local enregistre les analyses et permet de supprimer une fiche ou l'ensemble des donn\'ees & F13, F14, F15, F16, 3.3 \\
+    \bottomrule
+\end{tabularx}
+\end{center}
+
+Les fonctionnalit\'es optionnelles (B1 \`a B4) ne conditionnent pas l'acceptation du projet.
+
+% ============================================================================
+% 5. PLANNING
+% ============================================================================
+\section{Planning}
+
+Le d\'eroulement du projet suit les cinq \'etapes de la d\'emarche data science, suivies de l'int\'egration applicative et de la recette finale :
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{3.4cm} X}
+    \toprule
+    \rowcolor{TableHeadGray}
+    \textbf{P\'eriode} & \textbf{\'Etape} \\
+    \midrule
+    Semaines 1 \`a 2 & Remise et validation du cahier des charges ; collecte des donn\'ees (FieldPlant, donn\'ees m\'et\'eo et agronomiques) \\
+    Semaines 3 \`a 4 & Pr\'eparation et nettoyage des donn\'ees ; analyse exploratoire des classes et des liens entre conditions et maladies \\
+    Semaines 5 \`a 7 & Mod\'elisation : entra\^inement du mod\`ele de diagnostic photo et construction des arbres de d\'ecision / for\^ets al\'eatoires \\
+    Semaine 8 & Validation scientifique : calcul de la pr\'ecision, du rappel, de la matrice de confusion et ajustements \\
+    Semaines 9 \`a 10 & Int\'egration des mod\`eles et des fiches maladies dans le prototype d'application mobile AgriScan \\
+    Semaines 11 \`a 12 & Tests de recette sur t\'el\'ephone, r\'edaction du rapport final, livraison et d\'emonstration \\
+    \bottomrule
+\end{tabularx}
+\end{center}
+
+L'\'equipe est libre d'utiliser l'outil de suivi de projet de son choix pour coordonner l'avancement hebdomadaire.
+
+% ============================================================================
+% 6. GLOSSAIRE
+% ============================================================================
+\section{Glossaire}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{3.6cm} X}
+    \toprule
+    \rowcolor{TableHeadGray}
+    \textbf{Terme} & \textbf{D\'efinition} \\
+    \midrule
+    Arbre de d\'ecision & Mod\`ele de pr\'ediction organis\'e sous forme de questions successives (ex. humidit\'e \'elev\'ee ? pluie r\'ecente ?) dont les r\'esultats sont faciles \`a expliquer \\
+    Base de connaissances & Ensemble organis\'e des fiches d\'ecrivant les causes, la pr\'evention et les traitements de chaque maladie \\
+    Classe & Cat\'egorie que le mod\`ele doit reconna\^itre (par exemple une maladie pr\'ecise de la tomate ou une feuille saine) \\
+    FieldPlant & Jeu de donn\'ees public d'images de plantes prises en plein champ, couvrant le manioc, le ma\"is et la tomate \\
+    For\^et al\'eatoire & Mod\`ele qui combine plusieurs arbres de d\'ecision pour obtenir une pr\'ediction plus fiable \\
+    Jeu de donn\'ees (dataset) & Ensemble d'images ou de relev\'es \'etiquet\'es utilis\'e pour entra\^iner et tester un mod\`ele \\
+    Matrice de confusion & Tableau qui montre, pour chaque maladie r\'eelle, ce que le mod\`ele a pr\'edit afin de rep\'erer les confusions fr\'equentes \\
+    Pr\'ecision & Proportion de diagnostics corrects parmi tous ceux annonc\'es pour une maladie donn\'ee \\
+    Rappel & Proportion de plantes r\'eellement malades que le mod\`ele a bien r\'eussi \`a d\'etecter \\
+    Recette & S\'eance au cours de laquelle on v\'erifie que l'application livr\'ee r\'epond aux crit\`eres du cahier des charges \\
+    Risque phytosanitaire & Probabilit\'e qu'une maladie apparaisse ou se propage sur une parcelle selon les conditions de culture \\
+    \bottomrule
+\end{tabularx}
+\end{center}
+
+% ============================================================================
+% 7. ANNEXES : CV DES DEUX MEMBRES (1 PAGE DEDIEE CHACUNE)
+% ============================================================================
+\newpage
+\section{Annexe A : Curriculum Vitae (DJUOMBESSY DJUOMBESSY Fortune Antoinette)}
+\begin{center}
+    \fboxsep=0pt
+    \fbox{\includegraphics[width=0.92\textwidth, height=0.84\textheight, keepaspectratio]{cv_fortune_djuombessy 3.pdf}}
+\end{center}
+
+\newpage
+\section{Annexe B : Curriculum Vitae (NGUEYA PAMBI Audrey Viviane)}
+\begin{center}
+    \fboxsep=0pt
+    \fbox{\includegraphics[width=0.92\textwidth, height=0.84\textheight, keepaspectratio]{CV .pdf}}
+\end{center}
+
+\end{document}

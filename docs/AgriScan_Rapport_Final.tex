@@ -1,0 +1,473 @@
+\documentclass[11pt,a4paper]{article}
+
+% ============================================================================
+% ENCODAGE, LANGUE ET POLICES
+% ============================================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{textcomp}
+\usepackage{microtype}
+
+% ============================================================================
+% MISE EN PAGE ET MARGES (IDENTIQUES AU CAHIER DES CHARGES)
+% ============================================================================
+\usepackage[top=2.4cm, bottom=2.6cm, left=2.3cm, right=2.3cm, headheight=16pt, footskip=28pt]{geometry}
+\usepackage{setspace}
+\setstretch{1.15}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+
+% ============================================================================
+% COULEURS, TABLEAUX, GRAPHIQUES ET ENCADRES (MEME TEMPLATE)
+% ============================================================================
+\usepackage[table]{xcolor}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{calc, babel}
+\usepackage{hyperref}
+
+% Palette exacte du cahier des charges AgriScan
+\definecolor{CoverGold}{RGB}{184, 122, 36}
+\definecolor{CoverTeal}{RGB}{30, 84, 99}
+\definecolor{SectionRed}{RGB}{176, 42, 55}
+\definecolor{TableHeadGray}{RGB}{238, 240, 242}
+\definecolor{BoxBgGray}{RGB}{246, 246, 246}
+\definecolor{TextDark}{RGB}{30, 30, 30}
+\definecolor{TextMuted}{RGB}{95, 95, 95}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=TextDark,
+    urlcolor=CoverTeal,
+    citecolor=SectionRed,
+    pdftitle={Rapport de projet - AgriScan},
+    pdfauthor={DJUOMBESSY DJUOMBESSY Fortune Antoinette et NGUEYA PAMBI Audrey Viviane}
+}
+
+% ============================================================================
+% STYLE DES TITRES (ROUGE BORDEAUX COMME LE CAHIER DES CHARGES)
+% ============================================================================
+\titleformat{\section}
+    {\Large\bfseries\color{SectionRed}}
+    {\thesection.}{0.6em}{}
+
+\titleformat{\subsection}
+    {\large\bfseries\color{SectionRed}}
+    {\thesubsection.}{0.5em}{}
+
+\titlespacing*{\section}{0pt}{16pt}{7pt}
+\titlespacing*{\subsection}{0pt}{11pt}{5pt}
+
+\renewcommand{\contentsname}{\color{SectionRed}Table des mati\`eres}
+
+% ============================================================================
+% EN-TETES ET PIEDS DE PAGE (AVEC LOGO UY1 SUR CHAQUE PAGE)
+% ============================================================================
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small AgriScan - Rapport de projet}
+\fancyhead[R]{\small Diagnostic et pr\'ediction des maladies des plantes}
+\fancyfoot[L]{\raisebox{-0.25\height}{\includegraphics[height=0.65cm]{logo_uy1.png}}\hspace{4pt}{\footnotesize\color{TextMuted}Universit\'e de Yaound\'e I}}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize\color{TextMuted}Master 1 Data Science}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% ============================================================================
+% LISTES ET ENCADRE
+% ============================================================================
+\setlist[itemize]{leftmargin=1.6em, itemsep=3pt, topsep=3pt, label=\textbullet}
+\setlist[enumerate]{leftmargin=1.8em, itemsep=3pt, topsep=3pt}
+
+\newtcolorbox{problematique}{
+    colback=BoxBgGray,
+    colframe=SectionRed,
+    boxrule=0.7pt,
+    arc=0pt,
+    left=12pt,
+    right=12pt,
+    top=8pt,
+    bottom=8pt,
+    halign=center,
+    fontupper=\bfseries
+}
+
+% ============================================================================
+% DEBUT DU DOCUMENT
+% ============================================================================
+\begin{document}
+
+% ============================================================================
+% PAGE DE GARDE (MEME TEMPLATE, COULEURS ET LOGO UY1)
+% ============================================================================
+\begin{titlepage}
+    \thispagestyle{empty}
+
+    \begin{tikzpicture}[remember picture, overlay]
+        \draw[dotted, line width=0.9pt, color=TextDark]
+            ($(current page.north west)+(1.0cm,-1.0cm)$)
+            rectangle
+            ($(current page.south east)+(-1.0cm,1.0cm)$);
+        \draw[solid, line width=0.6pt, color=TextDark]
+            ($(current page.north west)+(1.18cm,-1.18cm)$)
+            rectangle
+            ($(current page.south east)+(-1.18cm,1.18cm)$);
+    \end{tikzpicture}
+
+    \vspace*{0.6cm}
+    \begin{center}
+        {\large\bfseries R\'EPUBLIQUE DU CAMEROUN}\\[4pt]
+        {\itshape Paix - Travail - Patrie}\\[4pt]
+        {$\ast\ \ast\ \ast\ \ast\ \ast$}\\[10pt]
+        {\large\bfseries\color{CoverGold} UNIVERSIT\'E DE YAOUND\'E I}\\[3pt]
+        {\normalsize Facult\'e des Sciences - D\'epartement d'Informatique}\\[14pt]
+
+        \includegraphics[height=3.1cm]{logo_uy1.png}\\[16pt]
+
+        {\itshape Master 1 Data Science, Unit\'e d'Enseignement : Projet}\\[16pt]
+
+        {\Huge\bfseries\color{CoverTeal} RAPPORT DE PROJET}\\[16pt]
+
+        \begin{tikzpicture}
+            \node[
+                fill=CoverTeal,
+                text=white,
+                text width=11.4cm,
+                align=center,
+                inner ysep=12pt,
+                inner xsep=14pt,
+                font=\large\bfseries
+            ] (banner) {
+                AgriScan\\[3pt]
+                Application mobile de diagnostic, de traitement\\
+                et de pr\'ediction des maladies des plantes
+            };
+            \fill[CoverTeal]
+                (banner.north west) -- ($(banner.west)+(-0.65cm,0)$) -- (banner.south west) -- cycle;
+            \fill[CoverTeal]
+                (banner.north east) -- ($(banner.east)+(0.65cm,0)$) -- (banner.south east) -- cycle;
+        \end{tikzpicture}
+    \end{center}
+
+    \vspace{1.3cm}
+
+    \hspace*{1.2cm}{\bfseries\color{CoverTeal} R\'edig\'e et pr\'esent\'e par :}\\[8pt]
+    \hspace*{1.6cm}\textbullet\hspace{0.5em} DJUOMBESSY DJUOMBESSY FORTUNE ANTOINETTE \textbf{(23U2814)}\\[5pt]
+    \hspace*{1.6cm}\textbullet\hspace{0.5em} NGUEYA PAMBI AUDREY VIVIANE \textbf{(23U2996)}
+
+    \vspace{1.6cm}
+
+    \begin{flushright}
+        {\itshape Sous la supervision de Dr Hyppolite Tapamo}\hspace*{1.0cm}
+    \end{flushright}
+
+    \vfill
+
+    \begin{center}
+        {\bfseries Ann\'ee acad\'emique : 2026-2027}
+    \end{center}
+    \vspace*{0.5cm}
+\end{titlepage}
+
+% ============================================================================
+% TABLE DES MATIERES
+% ============================================================================
+\setcounter{page}{1}
+\tableofcontents
+\newpage
+
+% ============================================================================
+% 1. INTRODUCTION GENERALE
+% ============================================================================
+\section{Introduction g\'en\'erale}
+
+\subsection{Contexte du projet}
+Les maladies des plantes repr\'esentent une cause majeure de perte de r\'ecoltes chez les petits exploitants agricoles. En l'absence d'un acc\`es rapide \`a un technicien agricole ou \`a un agronome, l'identification d'une pathologie sur le terrain repose souvent sur l'observation empirique. Un diagnostic tardif laisse la maladie se propager sur la parcelle, tandis qu'un diagnostic erron\'e conduit \`a l'achat et \`a l'application de produits phytosanitaires inadapt\'es.
+
+Le projet \textbf{AgriScan} s'inscrit dans ce contexte en ciblant trois cultures vivri\`eres majeures au Cameroun : le \textbf{manioc}, le \textbf{ma\"is} et la \textbf{tomate}. L'objectif est de combiner la vision par ordinateur, une base de connaissances agronomiques et l'apprentissage automatique tabulaire au sein d'un outil simple d'utilisation sur smartphone.
+
+\subsection{Probl\'ematique et objectifs}
+Ce travail r\'epond \`a la probl\'ematique formul\'ee dans le cahier des charges :
+
+\begin{problematique}
+Comment permettre \`a un agriculteur d'identifier rapidement la maladie de sa culture, de savoir comment la soigner, et d'anticiper le risque avant qu'elle n'apparaisse ?
+\end{problematique}
+
+Pour y r\'epondre, le projet s'articule autour de trois modules compl\'ementaires :
+\begin{enumerate}
+    \item \textbf{Module 1 (Diagnostic par photo) :} reconna\^itre automatiquement la culture et la maladie pr\'esente sur une feuille photographi\'ee en conditions r\'eelles de champ, ou confirmer que la plante est saine.
+    \item \textbf{Module 2 (Causes et solutions) :} expliquer l'origine de la maladie (champignon, bact\'erie, virus, insecte ou climat) et proposer des mesures de pr\'evention, des traitements biologiques, des traitements chimiques indicatifs et de bonnes pratiques.
+    \item \textbf{Module 3 (Pr\'ediction du risque) :} estimer un niveau de risque (Faible, Moyen ou \'Elev\'e) \`a partir des neuf caract\'eristiques de la parcelle, tout en expliquant en fran\c{c}ais simple les facteurs d\'eterminants.
+\end{enumerate}
+
+\subsection{Organisation du rapport}
+La suite de ce rapport pr\'esente l'audit et l'analyse exploratoire des donn\'ees (section 2), la d\'emarche scientifique et les choix de mod\'elisation (section 3), les r\'esultats exp\'erimentaux d\'etaill\'es et leur analyse critique (section 4), l'impl\'ementation de l'API REST destin\'ee \`a l'application mobile (section 5), puis les limites connues, perspectives et conclusion (sections 6 et 7).
+
+% ============================================================================
+% 2. DONNEES ET ANALYSE EXPLORATOIRE (EDA)
+% ============================================================================
+\section{Pr\'esentation et analyse exploratoire des donn\'ees}
+
+\subsection{Jeu de donn\'ees visuel (FieldPlant local)}
+Le module de diagnostic par image s'appuie sur un sous-ensemble nettoy\'e du jeu de donn\'ees \textbf{FieldPlant} (Moupojou et al., 2023), compos\'e exclusivement de photographies prises en plein champ (arri\`ere-plans complexes, variations d'\'eclairage et feuilles multiples). Contrairement aux jeux acquis en laboratoire sur fond uniforme, ces images refl\`etent les conditions r\'eelles d'utilisation sur une parcelle.
+
+L'audit complet r\'ealis\'e par le script \texttt{ml/01\_eda\_prepare.py} a confirm\'e les caract\'eristiques suivantes :
+\begin{itemize}
+    \item \textbf{1\,492 images uniques} normalis\'ees en 512 $\times$ 512 pixels, sans aucune image corrompue ni fichier manquant ;
+    \item \textbf{2\,527 feuilles annot\'ees} par bo\^ites englobantes (0 valeur manquante, 0 bo\^ite invalide) ;
+    \item \textbf{aucune augmentation pr\'e-appliqu\'ee}, ce qui garantit un contr\^ole total sur le protocole exp\'erimental ;
+    \item \textbf{10 classes} couvrant les trois cultures : Manioc (719 feuilles, 3 classes), Ma\"is (912 feuilles, 4 classes) et Tomate (896 feuilles, 3 classes).
+\end{itemize}
+
+\subsection{Correction du d\'ecoupage et pr\'evention des fuites de donn\'ees}
+L'analyse exploratoire du d\'ecoupage d'origine a mis en \'evidence un d\'es\'equilibre marqu\'e sur les ensembles de validation et de test : par exemple, \textit{Tomato healthy} ne comptait que 8 exemples en test et \textit{Cassava Brown Leaf Spot} seulement 7 en validation, alors que \textit{Tomato Brown Spots} en comptait 124. Un tel d\'es\'equilibre rend l'\'evaluation par classe peu fiable.
+
+Nous avons donc regroup\'e les 1\,492 images sources puis effectu\'e un \textbf{nouveau d\'ecoupage stratifi\'e par identifiant d'image} (70\% entra\^inement, 15\% validation, 15\% test). Le regroupement par photo source est essentiel : lorsque plusieurs feuilles proviennent d'une m\^eme photographie, elles sont toutes plac\'ees dans le m\^eme ensemble, ce qui \'elimine totalement tout risque de fuite de donn\'ees entre l'entra\^inement et le test. Chaque feuille a ensuite \'et\'e recadr\'ee avec une marge de contexte de 8\%.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\textwidth}{X >{\raggedright\arraybackslash}p{1.8cm} r r r r}
+    \toprule
+    \rowcolor{TableHeadGray}
+    \textbf{Classe} & \textbf{Culture} & \textbf{Train} & \textbf{Val} & \textbf{Test} & \textbf{Total} \\
+    \midrule
+    Cassava Brown Leaf Spot & Manioc & 101 & 20 & 20 & 141 \\
+    Cassava Healthy & Manioc & 154 & 36 & 31 & 221 \\
+    Cassava Mosaic & Manioc & 238 & 53 & 66 & 357 \\
+    Corn Brown Spots & Ma\"is & 119 & 26 & 23 & 168 \\
+    Corn Streak & Ma\"is & 134 & 27 & 28 & 189 \\
+    Corn Yellowing & Ma\"is & 167 & 40 & 38 & 245 \\
+    Corn leaf blight & Ma\"is & 218 & 48 & 44 & 310 \\
+    Tomato Brown Spots & Tomate & 303 & 50 & 75 & 428 \\
+    Tomato blight leaf & Tomate & 154 & 34 & 36 & 224 \\
+    Tomato healthy & Tomate & 178 & 28 & 38 & 244 \\
+    \midrule
+    \textbf{Total feuilles (1\,492 images)} & \textbf{3 cultures} & \textbf{1\,766} & \textbf{362} & \textbf{399} & \textbf{2\,527} \\
+    \bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.96\textwidth]{../reports/figures/01_class_distribution.png}
+    \caption{Comparaison entre le d\'ecoupage d'origine et le nouveau d\'ecoupage stratifi\'e par image (70/15/15).}
+    \label{fig:dist}
+\end{figure}
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.92\textwidth]{../reports/figures/02_bbox_analysis.png}
+    \caption{Distribution du nombre de feuilles par photographie et de la surface occup\'ee par chaque feuille.}
+    \label{fig:bbox}
+\end{figure}
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.96\textwidth]{../reports/figures/03_sample_leaves.png}
+    \caption{Exemples de feuilles recadr\'ees pour chacune des dix classes retenues.}
+    \label{fig:samples}
+\end{figure}
+
+\subsection{Donn\'ees agro-m\'et\'eorologiques pour la pr\'ediction du risque}
+Le jeu de donn\'ees FieldPlant ne contenant pas de relev\'es climatiques ni d'historique de parcelle, nous avons construit un jeu de donn\'ees tabulaire de \textbf{2\,400 observations} (\texttt{data/risk\_agrometeo\_dataset.csv}) couvrant les neuf param\`etres pr\'evus par le cahier des charges : type de culture, stade de croissance, localisation (zone agro-\'ecologique), saison, temp\'erature (\textdegree C), humidit\'e relative (\%), pluviom\'etrie (mm), traitement utilis\'e, maladies d\'ej\`a observ\'ees et mois de plantation.
+
+Les \'etiquettes de risque ont \'et\'e g\'en\'er\'ees selon des r\`egles \'epid\'emiologiques document\'ees (r\^ole majeur de l'humidit\'e \'elev\'ee, des pluies r\'ecentes, des ant\'ec\'edents de maladies et de la sensibilit\'e culturale, att\'enu\'e par les traitements pr\'eventifs) auxquelles s'ajoute une variabilit\'e al\'eatoire repr\'esentant les facteurs non mesur\'es du terrain. Les trois classes sont \'equilibr\'ees : \textbf{816 Risque Faible}, \textbf{792 Risque Moyen} et \textbf{792 Risque \'Elev\'e}. Le jeu a \'et\'e s\'epar\'e de mani\`ere stratifi\'ee en 1\,680 observations d'entra\^inement, 360 de validation et 360 de test avant tout encodage.
+
+% ============================================================================
+% 3. DEMARCHE SCIENTIFIQUE ET MODELISATION
+% ============================================================================
+\section{D\'emarche scientifique et mod\'elisation}
+
+\subsection{Module 1 : Diagnostic par vision par ordinateur}
+Afin de r\'epondre simultan\'ement aux exigences de pr\'ecision ($\ge 75\%$) et de l\'eg\`eret\'e pour un usage mobile ($< 30$ Mo et temps de r\'eponse $< 5$ secondes), nous avons retenu l'architecture \textbf{MobileNetV3-Small} pr\'e-entra\^in\'ee sur ImageNet, adapt\'ee par apprentissage par transfert (script \texttt{ml/02\_train\_vision.py}).
+
+Le protocole d'entra\^inement suit trois principes de rigueur :
+\begin{enumerate}
+    \item \textbf{Augmentation cibl\'ee uniquement sur l'entra\^inement :} recadrage al\'eatoire, retournements horizontal et vertical, rotation ($\pm 20^\circ$) et l\'eg\`eres variations de luminosit\'e et de contraste. Les ensembles de validation et de test ne subissent aucune augmentation.
+    \item \textbf{Gestion du l\'eger d\'es\'equilibre de classes :} utilisation d'une fonction de perte \texttt{CrossEntropyLoss} pond\'er\'ee par l'inverse de la fr\'equence de chaque classe, combin\'ee \`a un lissage d'\'etiquettes (\textit{label smoothing} = 0,05) pour limiter le surapprentissage.
+    \item \textbf{Entra\^inement en deux phases :} 4 \'epoques avec le r\'eseau de base gel\'e (adaptation de la t\^ete de classification, taux d'apprentissage $2 \times 10^{-3}$), suivies de 10 \'epoques de r\'eglage fin (\textit{fine-tuning}) des blocs profonds avec d\'ecroissance cosinus ($5 \times 10^{-4}$). Le meilleur mod\`ele est s\'electionn\'e uniquement selon le F1-score macro sur validation.
+\end{enumerate}
+
+\subsection{Module 2 : Base de connaissances agronomiques}
+Pour relier directement chaque diagnostic \`a des conseils exploitables, une base structur\'ee au format JSON (\texttt{data/knowledge\_base.json}) a \'et\'e constitu\'ee pour l'ensemble des 10 classes. Chaque fiche comprend la culture, le nom fran\c{c}ais, l'\'etat sanitaire, l'origine (champignon, virus, climat/carence), les sympt\^omes, les mesures de pr\'evention, les traitements biologiques, les traitements chimiques indicatifs, les bonnes pratiques et la mention obligatoire de prudence agronomique (r\`egle RG5).
+
+\subsection{Module 3 : Pr\'ediction explicable du risque phytosanitaire}
+Conform\'ement au cahier des charges, nous avons privil\'egi\'e les m\'ethodes \`a base d'arbres (script \texttt{ml/03\_train\_risk.py}) pour leur capacit\'e \`a traiter des variables mixtes et pour leur interpr\'etabilit\'e. Trois mod\`eles ont \'et\'e compar\'es sur les m\^emes ensembles avec une validation crois\'ee stratifi\'ee \`a 5 plis :
+\begin{itemize}
+    \item une \textbf{baseline majoritaire} (\texttt{DummyClassifier}) servant de plancher de r\'ef\'erence ;
+    \item un \textbf{arbre de d\'ecision} (\texttt{DecisionTreeClassifier}, profondeur maximale 7, au moins 10 observations par feuille) ;
+    \item une \textbf{for\^et al\'eatoire} (\texttt{RandomForestClassifier}, 200 arbres, profondeur maximale 12).
+\end{itemize}
+L'encodage \texttt{OneHotEncoder} des variables cat\'egorielles est int\'egr\'e dans un \texttt{Pipeline} scikit-learn ajust\'e uniquement sur les donn\'ees d'entra\^inement afin d'\'eviter toute fuite de donn\'ees. En compl\'ement de la pr\'ediction, un moteur d'explication traduit les facteurs dominants de la parcelle en phrases claires en fran\c{c}ais.
+
+% ============================================================================
+% 4. RESULTATS EXPERIMENTAUX ET ANALYSE CRITIQUE
+% ============================================================================
+\section{R\'esultats exp\'erimentaux et analyse critique}
+
+\subsection{Performances du mod\`ele Vision (Module 1)}
+Sur l'ensemble de test ind\'ependant (399 feuilles), le mod\`ele \textbf{MobileNetV3-Small} surpasse tr\`es nettement la baseline majoritaire (18,80\%) et d\'epasse largement le seuil de 75\% fix\'e par le cahier des charges :
+
+\begin{center}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabularx}{\textwidth}{X r r}
+    \toprule
+    \rowcolor{TableHeadGray}
+    \textbf{Indicateur \'evalu\'e sur le jeu de test (399 feuilles)} & \textbf{R\'esultat obtenu} & \textbf{Cible cahier des charges} \\
+    \midrule
+    Baseline (classe majoritaire) & 18,80\% & R\'ef\'erence \\
+    Exactitude (Accuracy) & \textbf{89,72\%} & $\ge$ 75,00\% \\
+    Pr\'ecision macro & \textbf{88,51\%} & Suivi qualit\'e \\
+    Rappel macro & \textbf{88,19\%} & Suivi qualit\'e \\
+    F1-score macro & \textbf{88,19\%} & Suivi qualit\'e \\
+    Confiance moyenne sur le jeu de test & 81,95\% & Seuil RG3 : 55\% \\
+    Taille du mod\`ele export\'e & \textbf{5,95 Mo} & $<$ 30 Mo \\
+    Latence moyenne sur CPU (1 image) & \textbf{9,8 ms} & $<$ 5\,000 ms \\
+    \bottomrule
+\end{tabularx}
+\end{center}
+
+Le tableau ci-dessous d\'etaille les performances classe par classe sur les 399 feuilles de test :
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{X r r r r}
+    \toprule
+    \rowcolor{TableHeadGray}
+    \textbf{Classe} & \textbf{Pr\'ecision} & \textbf{Rappel} & \textbf{F1-score} & \textbf{Support} \\
+    \midrule
+    Cassava Brown Leaf Spot & 73,7\% & 70,0\% & 71,8\% & 20 \\
+    Cassava Healthy & 88,9\% & 77,4\% & 82,8\% & 31 \\
+    Cassava Mosaic & 90,0\% & 95,5\% & 92,6\% & 66 \\
+    Corn Brown Spots & 91,7\% & 95,7\% & 93,6\% & 23 \\
+    Corn Streak & 90,0\% & 96,4\% & 93,1\% & 28 \\
+    Corn Yellowing & 97,0\% & 84,2\% & 90,1\% & 38 \\
+    Corn leaf blight & 87,0\% & 90,9\% & 88,9\% & 44 \\
+    Tomato Brown Spots & 97,2\% & 93,3\% & 95,2\% & 75 \\
+    Tomato blight leaf & 80,5\% & 91,7\% & 85,7\% & 36 \\
+    Tomato healthy & 89,2\% & 86,8\% & 88,0\% & 38 \\
+    \midrule
+    \textbf{Moyenne macro} & \textbf{88,5\%} & \textbf{88,2\%} & \textbf{88,2\%} & \textbf{399} \\
+    \bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.95\textwidth]{../reports/figures/04_vision_training_curves.png}
+    \caption{\'Evolution de la perte, de l'exactitude et du F1-score macro durant les deux phases d'entra\^inement.}
+    \label{fig:vcurves}
+\end{figure}
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.92\textwidth]{../reports/figures/05_vision_confusion_matrix.png}
+    \caption{Matrice de confusion du mod\`ele MobileNetV3-Small sur les 399 feuilles du jeu de test.}
+    \label{fig:vcm}
+\end{figure}
+
+\textbf{Analyse des erreurs.} La matrice de confusion (figure~\ref{fig:vcm}) montre que les trois cultures sont presque parfaitement s\'epar\'ees les unes des autres. Les rares erreurs se concentrent sur des pathologies visuellement proches au sein d'une m\^eme culture : 5 feuilles de \textit{Tomato healthy} class\'ees en \textit{Tomato blight leaf}, 4 feuilles de \textit{Corn Yellowing} class\'ees en \textit{Corn leaf blight}, et 4 feuilles de \textit{Cassava Healthy} class\'ees en \textit{Cassava Mosaic}. La classe la plus difficile reste \textit{Cassava Brown Leaf Spot} (F1 = 71,8\%), qui est aussi la classe la moins repr\'esent\'ee du jeu de donn\'ees (101 exemples en entra\^inement).
+
+\subsection{Performances du mod\`ele de pr\'ediction du risque (Module 3)}
+Le tableau suivant compare les trois approches \'evalu\'ees sur le jeu tabulaire :
+
+\begin{center}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabularx}{\textwidth}{X r r r}
+    \toprule
+    \rowcolor{TableHeadGray}
+    \textbf{Mod\`ele} & \textbf{CV 5-fold (F1)} & \textbf{Val Acc} & \textbf{Val F1-macro} \\
+    \midrule
+    Baseline (classe majoritaire) & 16,91\% $\pm$ 0,04\% & 33,89\% & 16,87\% \\
+    Arbre de d\'ecision (\texttt{max\_depth=7}) & 77,48\% $\pm$ 0,93\% & 74,17\% & 73,68\% \\
+    \textbf{For\^et al\'eatoire (Random Forest)} & \textbf{81,93\% $\pm$ 1,38\%} & \textbf{80,83\%} & \textbf{80,64\%} \\
+    \bottomrule
+\end{tabularx}
+\end{center}
+
+Retenue comme meilleur mod\`ele, la \textbf{for\^et al\'eatoire} obtient sur l'ensemble de test ind\'ependant (360 parcelles) une exactitude de \textbf{82,78\%}, une pr\'ecision macro de \textbf{83,17\%}, un rappel macro de \textbf{82,74\%} et un F1-score macro de \textbf{82,78\%} :
+\begin{itemize}
+    \item \textbf{Risque Faible :} pr\'ecision 94,5\%, rappel 83,7\%, F1-score 88,8\% (123 cas) ;
+    \item \textbf{Risque Moyen :} pr\'ecision 73,3\%, rappel 74,6\%, F1-score 73,9\% (118 cas) ;
+    \item \textbf{Risque \'Elev\'e :} pr\'ecision 81,7\%, rappel 89,9\%, F1-score 85,6\% (119 cas).
+\end{itemize}
+
+Un point particuli\`erement rassurant ressort de la matrice de confusion (figure~\ref{fig:risk}) : \textbf{aucune confusion extr\^eme} n'est observ\'ee entre \textit{Risque Faible} et \textit{Risque \'Elev\'e} (0 cas dans les deux sens). Toutes les erreurs se situent uniquement \`a la fronti\`ere avec la classe interm\'ediaire \textit{Risque Moyen}. Les variables les plus d\'eterminantes concordent pleinement avec les connaissances agronomiques : humidit\'e (24,4\%), pluviom\'etrie (16,9\%), pr\'esence de maladies d\'ej\`a observ\'ees, saison des pluies et temp\'erature.
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.96\textwidth]{../reports/figures/06_risk_evaluation.png}
+    \caption{Matrice de confusion de la for\^et al\'eatoire sur le jeu de test et classement des dix facteurs les plus d\'eterminants.}
+    \label{fig:risk}
+\end{figure}
+
+\subsection{Conformit\'e aux crit\`eres du cahier des charges}
+L'ensemble des objectifs scientifiques fix\'es au d\'emarrage est atteint : l'exactitude vision (89,72\%) d\'epasse le minimum de 75\%, la latence (9,8 ms) reste tr\`es inf\'erieure aux 5 secondes exig\'ees, l'empreinte m\'emoire (5,95 Mo) est cinq fois sous la limite de 30 Mo, et les deux mod\`eles ont \'et\'e \'evalu\'es sans fuite de donn\'ees avec des matrices de confusion expliqu\'ees.
+
+% ============================================================================
+% 5. IMPLEMENTATION LOGICIELLE : API REST
+% ============================================================================
+\section{Impl\'ementation logicielle : API REST et pr\'eparation mobile}
+
+Afin de rendre les deux mod\`eles et la base de connaissances directement consommables par l'application mobile, nous avons d\'evelopp\'e une API REST modulaire avec \textbf{FastAPI} (\texttt{backend/main.py}). Les mod\`eles sont charg\'es une seule fois au d\'emarrage du serveur et l'historique est conserv\'e dans une base locale SQLite (\texttt{data/agriscan\_history.db}) sans collecte d'identit\'e nominative, conform\'ement \`a la loi camerounaise n\textdegree\ 2024/017 du 23 d\'ecembre 2024.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{1.6cm} >{\ttfamily\raggedright\arraybackslash}p{4.3cm} X}
+    \toprule
+    \rowcolor{TableHeadGray}
+    \textbf{M\'ethode} & \textbf{Endpoint} & \textbf{R\^ole fonctionnel} \\
+    \midrule
+    GET & /api/v1/health & V\'erifie l'\'etat du serveur et le chargement des deux mod\`eles \\
+    POST & /api/v1/diagnose & Re\c{c}oit une photo, v\'erifie sa qualit\'e, ex\'ecute MobileNetV3, applique le seuil de confiance RG3 (55\%) et renvoie la fiche agronomique associ\'ee \\
+    GET & /api/v1/diseases & Retourne le catalogue des 10 fiches maladies (filtrable par culture, F9) \\
+    POST & /api/v1/risk/predict & Re\c{c}oit les 9 param\`etres de la parcelle, calcule le risque (Faible/Moyen/\'Elev\'e), son code couleur et ses facteurs explicatifs \\
+    GET & /api/v1/risk/options & Fournit les listes de choix exactes pour le formulaire mobile \\
+    GET & /api/v1/history & Consulte l'historique local des diagnostics et risques (filtrable) \\
+    DELETE & /api/v1/history/\{id\} & Supprime une entr\'ee d'historique pr\'ecise (droit \`a l'effacement, F15) \\
+    DELETE & /api/v1/history & Efface l'int\'egralit\'e de l'historique local (F16) \\
+    \bottomrule
+\end{tabularx}
+\end{center}
+
+% ============================================================================
+% 6. LIMITES CONNUES ET PERSPECTIVES
+% ============================================================================
+\section{Limites connues et perspectives}
+
+Une d\'emarche scientifique honn\^ete implique d'identifier clairement les limites actuelles du syst\`eme :
+\begin{itemize}
+    \item \textbf{Absence de la classe Ma\"is sain :} le sous-ensemble local utilis\'e couvre quatre maladies du ma\"is mais ne contient pas encore de feuilles de ma\"is sain. L'ajout d'images de ma\"is sain issues de FieldPlant complet constitue la premi\`ere am\'elioration prioritaire.
+    \item \textbf{Donn\'ees agro-m\'et\'eorologiques :} le mod\`ele de risque repose sur un jeu de donn\'ees construit \`a partir de r\`egles \'epid\'emiologiques document\'ees. Une collecte de donn\'ees r\'eelles sur le terrain aupr\`es de coop\'eratives agricoles permettra de calibrer plus finement les seuils r\'egionaux.
+    \item \textbf{Photos multi-feuilles en plein champ :} le mod\`ele actuel classifie une feuille centr\'ee. L'ajout d'une \'etape l\'eg\`ere de d\'etection d'objets (type YOLO) permettra de localiser plusieurs feuilles simultan\'ement sur une m\^eme photo.
+    \item \textbf{Finalisation de l'application mobile :} l'\'etape suivante consiste \`a connecter l'interface mobile Android (cam\'era, fiches maladies, formulaire de risque et historique hors ligne) \`a l'API REST d\'ej\`a pr\^ete, puis \`a embarquer le mod\`ele de 5,95 Mo directement sur le t\'el\'ephone pour un fonctionnement 100\% hors connexion.
+\end{itemize}
+
+% ============================================================================
+% 7. CONCLUSION GENERALE
+% ============================================================================
+\section{Conclusion g\'en\'erale}
+Le projet \textbf{AgriScan} a permis de mettre en \oe uvre une cha\^ine compl\`ete de science des donn\'ees au service de l'agriculture vivri\`ere. En partant d'un cahier des charges pr\'ecis, nous avons audit\'e et nettoy\'e les donn\'ees visuelles de terrain, corrig\'e le d\'ecoupage pour \'eliminer tout risque de fuite de donn\'ees, entra\^in\'e un mod\`ele de vision l\'eger atteignant \textbf{89,72\% d'exactitude} en moins de 10 ms, con\c{c}u un mod\`ele de pr\'ediction explicable du risque par for\^et al\'eatoire atteignant \textbf{82,78\% d'exactitude} sans aucune confusion extr\^eme, et structur\'e une API REST conforme aux exigences de confidentialit\'e. Ces fondations solides ouvrent la voie \`a la finalisation de l'application mobile et \`a son exp\'erimentation sur le terrain.
+
+% ============================================================================
+% REFERENCES BIBLIOGRAPHIQUES
+% ============================================================================
+\section*{R\'ef\'erences bibliographiques}
+\addcontentsline{toc}{section}{R\'ef\'erences bibliographiques}
+\begin{itemize}
+    \item Moupojou, E., Tagne, A., Retraint, F., Tadonkemwa, A., Wilfried, D., Tapamo, H., \& Nkenlifack, M. (2023). \textit{FieldPlant: A Dataset of Field Plant Images for Plant Disease Detection and Classification With Deep Learning}. IEEE Access, vol. 11, pp. 35398-35410.
+    \item Howard, A., Sandler, M., Chu, G., Chen, L.-C., Chen, B., Tan, M., et al. (2019). \textit{Searching for MobileNetV3}. Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV), pp. 1314-1324.
+    \item Breiman, L. (2001). \textit{Random Forests}. Machine Learning, vol. 45(1), pp. 5-32.
+    \item R\'epublique du Cameroun (2024). \textit{Loi n\textdegree\ 2024/017 du 23 d\'ecembre 2024 relative \`a la protection des donn\'ees \`a caract\`ere personnel}.
+\end{itemize}
+
+\end{document}

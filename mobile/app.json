@@ -1,0 +1,24 @@
+{
+  "expo": {
+    "name": "AgriScan",
+    "slug": "agriscan-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "android": {
+      "package": "cm.uy1.agriscan",
+      "permissions": [
+        "CAMERA",
+        "READ_MEDIA_IMAGES"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "AgriScan utilise la camera pour photographier les feuilles de vos cultures."
+        }
+      ]
+    ]
+  }
+}

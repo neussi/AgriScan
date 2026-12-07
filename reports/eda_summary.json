@@ -1,0 +1,101 @@
+{
+  "audit": {
+    "raw_annotations": 2527,
+    "raw_unique_images": 1492,
+    "missing_values_per_col": {
+      "filename": 0,
+      "width": 0,
+      "height": 0,
+      "class": 0,
+      "xmin": 0,
+      "ymin": 0,
+      "xmax": 0,
+      "ymax": 0,
+      "orig_split": 0,
+      "image_path": 0,
+      "image_uid": 0
+    },
+    "missing_image_files": 0,
+    "invalid_boxes_dropped": 0,
+    "clean_annotations": 2527,
+    "clean_unique_images": 1492,
+    "num_classes": 10
+  },
+  "images_per_split": {
+    "test": 224,
+    "train": 1044,
+    "val": 224
+  },
+  "crops_per_split": {
+    "train": 1766,
+    "test": 399,
+    "val": 362
+  },
+  "cultures_counts": {
+    "Mais": 912,
+    "Tomate": 896,
+    "Manioc": 719
+  },
+  "class_split_counts": {
+    "Cassava Brown Leaf Spot": {
+      "train": 101,
+      "val": 20,
+      "test": 20,
+      "total": 141
+    },
+    "Cassava Healthy": {
+      "train": 154,
+      "val": 36,
+      "test": 31,
+      "total": 221
+    },
+    "Cassava Mosaic": {
+      "train": 238,
+      "val": 53,
+      "test": 66,
+      "total": 357
+    },
+    "Corn Brown Spots": {
+      "train": 119,
+      "val": 26,
+      "test": 23,
+      "total": 168
+    },
+    "Corn Streak": {
+      "train": 134,
+      "val": 27,
+      "test": 28,
+      "total": 189
+    },
+    "Corn Yellowing": {
+      "train": 167,
+      "val": 40,
+      "test": 38,
+      "total": 245
+    },
+    "Corn leaf blight": {
+      "train": 218,
+      "val": 48,
+      "test": 44,
+      "total": 310
+    },
+    "Tomato Brown Spots": {
+      "train": 303,
+      "val": 50,
+      "test": 75,
+      "total": 428
+    },
+    "Tomato blight leaf": {
+      "train": 154,
+      "val": 34,
+      "test": 36,
+      "total": 224
+    },
+    "Tomato healthy": {
+      "train": 178,
+      "val": 28,
+      "test": 38,
+      "total": 244
+    }
+  }
+}

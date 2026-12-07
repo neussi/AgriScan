@@ -1,0 +1,24 @@
+# Environnement Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Donnees brutes et fichiers generes volumineux (reproductibles via ml/01_eda_prepare.py)
+leaf disease.v1i.tensorflow/
+data/vision_crops/
+data/agriscan_history.db
+
+# Fichiers temporaires LaTeX
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Systeme & IDE
+.DS_Store
+.vscode/
+.idea/
